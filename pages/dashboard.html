@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin | SAVOIR PLUS SCHOOL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#1555C8', dark: '#0A2D6E' },
+            accent: { DEFAULT: '#C0392B', dark: '#9e2f23' },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: #f6f8ff; }
+    .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; }
+    .tab-btn.active { background: #1555C8; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="bg-primary-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="../Assets/logo2.jpeg" alt="SAV+" class="w-10 h-10 rounded-lg object-contain bg-white p-0.5" />
+        <div>
+          <p class="font-bold text-sm leading-tight">SAVOIR PLUS SCHOOL</p>
+          <p class="text-white/70 text-xs">Dashboard Administration</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg transition-colors">
+          <i class="fas fa-home mr-1"></i> Site public
+        </a>
+        <button id="logout-btn" class="text-xs bg-accent hover:bg-accent-dark px-3 py-2 rounded-lg transition-colors">
+          <i class="fas fa-sign-out-alt mr-1"></i> Deconnexion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <div id="auth-warning" class="hidden mb-4 panel p-4 text-amber-700 bg-amber-50 border-amber-200 text-sm"></div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="panel p-4"><p class="text-xs text-gray-500">Inscriptions</p><p id="kpi-inscriptions" class="text-3xl font-bold text-primary-dark">0</p></div>
+      <div class="panel p-4"><p class="text-xs text-gray-500">Messages</p><p id="kpi-messages" class="text-3xl font-bold text-primary-dark">0</p></div>
+      <div class="panel p-4"><p class="text-xs text-gray-500">Parcours distincts</p><p id="kpi-parcours" class="text-3xl font-bold text-primary-dark">0</p></div>
+      <div class="panel p-4"><p class="text-xs text-gray-500">Sites actifs</p><p id="kpi-sites" class="text-3xl font-bold text-primary-dark">0</p></div>
+    </section>
+
+    <section class="panel p-4 mb-6">
+      <div class="flex flex-wrap gap-2">
+        <button class="tab-btn active px-3 py-2 text-sm rounded-lg border" data-tab="inscriptions">Inscriptions</button>
+        <button class="tab-btn px-3 py-2 text-sm rounded-lg border" data-tab="messages">Messages</button>
+        <button class="tab-btn px-3 py-2 text-sm rounded-lg border" data-tab="parcours">Parcours</button>
+      </div>
+    </section>
+
+    <section id="tab-inscriptions" class="panel p-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 mb-4">
+        <div><label class="text-xs text-gray-500">Du</label><input id="filter-date-from" type="date" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs text-gray-500">Au</label><input id="filter-date-to" type="date" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm" /></div>
+        <div><label class="text-xs text-gray-500">Site</label><select id="filter-site" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"><option value="">Tous</option></select></div>
+        <div><label class="text-xs text-gray-500">Statut</label><select id="filter-status" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"><option value="">Tous</option><option value="en_attente">en_attente</option><option value="confirme">confirme</option><option value="refuse">refuse</option></select></div>
+        <div><label class="text-xs text-gray-500">Type</label><select id="filter-type" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm"><option value="">Tous</option></select></div>
+        <div class="flex items-end gap-2"><button id="reset-filters" class="w-full border border-gray-200 hover:bg-gray-50 rounded-lg px-3 py-2 text-sm">Reset</button><button id="export-csv" class="w-full bg-primary text-white hover:bg-primary-dark rounded-lg px-3 py-2 text-sm">CSV</button></div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[950px] text-sm">
+          <thead>
+            <tr class="text-left border-b">
+              <th class="py-3 pr-4">Date</th><th class="py-3 pr-4">Dossier</th><th class="py-3 pr-4">Nom</th><th class="py-3 pr-4">Contact</th><th class="py-3 pr-4">Parcours</th><th class="py-3 pr-4">Formation</th><th class="py-3 pr-4">Site</th><th class="py-3 pr-4">Statut</th>
+            </tr>
+          </thead>
+          <tbody id="inscriptions-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-messages" class="panel p-4 overflow-x-auto hidden">
+      <table class="w-full min-w-[900px] text-sm">
+        <thead><tr class="text-left border-b"><th class="py-3 pr-4">Date</th><th class="py-3 pr-4">Nom</th><th class="py-3 pr-4">Email</th><th class="py-3 pr-4">Telephone</th><th class="py-3 pr-4">Sujet</th><th class="py-3 pr-4">Message</th></tr></thead>
+        <tbody id="messages-body"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-parcours" class="panel p-4 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div><h3 class="font-semibold text-primary-dark mb-3">Repartition par type</h3><div id="types-list" class="space-y-2"></div></div>
+        <div><h3 class="font-semibold text-primary-dark mb-3">Top formations</h3><div id="formations-list" class="space-y-2"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { db, auth, collection, query, orderBy, getDocs, limit, onAuthStateChanged, signOut } from "../Assets/js/firebase-services.js";
+    
+
+    let allInscriptions = [];
+    let allMessages = [];
+    let filteredInscriptions = [];
+
+    const fmtDate = (ts) => (!ts || !ts.toDate) ? '-' : ts.toDate().toLocaleString('fr-FR');
+    const normalize = (v) => String(v || '').trim().toLowerCase();
+    const escapeHtml = (value) => String(value ?? '-').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const setEmptyRow = (id, cols, txt) => { document.getElementById(id).innerHTML = `<tr><td colspan="${cols}" class="py-6 text-center text-gray-400">${escapeHtml(txt)}</td></tr>`; };
+
+    const filterEls = {
+      from: () => document.getElementById('filter-date-from'),
+      to: () => document.getElementById('filter-date-to'),
+      site: () => document.getElementById('filter-site'),
+      status: () => document.getElementById('filter-status'),
+      type: () => document.getElementById('filter-type')
+    };
+
+    function renderInscriptions(rows) {
+      const body = document.getElementById('inscriptions-body');
+      if (!rows.length) return setEmptyRow('inscriptions-body', 8, 'Aucune inscription pour ce filtre.');
+      body.innerHTML = rows.map(i => `<tr class="border-b hover:bg-gray-50"><td class="py-3 pr-4 text-gray-500">${fmtDate(i.createdAt)}</td><td class="py-3 pr-4 font-semibold text-primary-dark">${escapeHtml(i.numeroDossier)}</td><td class="py-3 pr-4">${escapeHtml((i.nom || '') + ' ' + (i.prenom || ''))}</td><td class="py-3 pr-4">${escapeHtml(i.email)}<br><span class="text-gray-500">${escapeHtml(i.tel)}</span></td><td class="py-3 pr-4">${escapeHtml(i.type_formation)}</td><td class="py-3 pr-4">${escapeHtml(i.formation)}</td><td class="py-3 pr-4">${escapeHtml(i.site)}</td><td class="py-3 pr-4"><span class="px-2 py-1 text-xs rounded-full bg-blue-50 text-blue-700">${escapeHtml(i.status || 'en_attente')}</span></td></tr>`).join('');
+    }
+
+    function renderMessages(rows) {
+      const body = document.getElementById('messages-body');
+      if (!rows.length) return setEmptyRow('messages-body', 6, 'Aucun message pour le moment.');
+      body.innerHTML = rows.map(m => `<tr class="border-b hover:bg-gray-50 align-top"><td class="py-3 pr-4 text-gray-500">${fmtDate(m.createdAt)}</td><td class="py-3 pr-4">${escapeHtml(m.nom)}</td><td class="py-3 pr-4">${escapeHtml(m.email)}</td><td class="py-3 pr-4">${escapeHtml(m.tel)}</td><td class="py-3 pr-4">${escapeHtml(m.sujet)}</td><td class="py-3 pr-4 max-w-[350px]">${escapeHtml(m.message)}</td></tr>`).join('');
+    }
+
+    function refreshMetrics(inscriptions, messages) {
+      const byType = {}, byFormation = {}, sites = new Set();
+      inscriptions.forEach(i => {
+        const t = i.type_formation || 'non_defini';
+        const f = i.formation || 'non_definie';
+        byType[t] = (byType[t] || 0) + 1;
+        byFormation[f] = (byFormation[f] || 0) + 1;
+        if (i.site) sites.add(i.site);
+      });
+      document.getElementById('types-list').innerHTML = Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([n, c]) => `<div class="flex items-center justify-between p-3 rounded-lg bg-gray-50"><span>${escapeHtml(n)}</span><span class="font-semibold text-primary-dark">${c}</span></div>`).join('') || '<p class="text-sm text-gray-400">Pas encore de donnees.</p>';
+      document.getElementById('formations-list').innerHTML = Object.entries(byFormation).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([n, c]) => `<div class="flex items-center justify-between p-3 rounded-lg bg-gray-50"><span>${escapeHtml(n)}</span><span class="font-semibold text-primary-dark">${c}</span></div>`).join('') || '<p class="text-sm text-gray-400">Pas encore de donnees.</p>';
+      document.getElementById('kpi-inscriptions').textContent = inscriptions.length;
+      document.getElementById('kpi-messages').textContent = messages.length;
+      document.getElementById('kpi-parcours').textContent = Object.keys(byFormation).length;
+      document.getElementById('kpi-sites').textContent = sites.size;
+    }
+
+    function populateFilterOptions() {
+      const siteSet = new Set(), typeSet = new Set();
+      allInscriptions.forEach(i => { if (i.site) siteSet.add(i.site); if (i.type_formation) typeSet.add(i.type_formation); });
+      const site = filterEls.site(), type = filterEls.type();
+      const sVal = site.value, tVal = type.value;
+      site.innerHTML = '<option value="">Tous</option>' + [...siteSet].sort().map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      type.innerHTML = '<option value="">Tous</option>' + [...typeSet].sort().map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+      site.value = sVal; type.value = tVal;
+    }
+
+    function applyFilters() {
+      const from = filterEls.from().value, to = filterEls.to().value, site = normalize(filterEls.site().value), status = normalize(filterEls.status().value), type = normalize(filterEls.type().value);
+      filteredInscriptions = allInscriptions.filter(i => {
+        const d = i.createdAt?.toDate ? i.createdAt.toDate().toISOString().slice(0, 10) : '';
+        if (from && (!d || d < from)) return false;
+        if (to && (!d || d > to)) return false;
+        if (site && normalize(i.site) !== site) return false;
+        if (status && normalize(i.status) !== status) return false;
+        if (type && normalize(i.type_formation) !== type) return false;
+        return true;
+      });
+      renderInscriptions(filteredInscriptions);
+      refreshMetrics(filteredInscriptions, allMessages);
+    }
+
+    function exportCsv() {
+      const headers = ['date', 'numero_dossier', 'nom', 'prenom', 'email', 'tel', 'type_formation', 'formation', 'site', 'status', 'niveau', 'situation'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = filteredInscriptions.map(r => [fmtDate(r.createdAt), r.numeroDossier, r.nom, r.prenom, r.email, r.tel, r.type_formation, r.formation, r.site, r.status, r.niveau, r.situation].map(esc).join(','));
+      const csv = [headers.join(','), ...lines].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      a.href = url; a.download = `inscriptions_filtrees_${stamp}.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    async function loadDashboard() {
+      try {
+        const insSnap = await getDocs(query(collection(db, 'inscriptions'), orderBy('createdAt', 'desc'), limit(300)));
+        allInscriptions = insSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (_) {
+        allInscriptions = [];
+        setEmptyRow('inscriptions-body', 8, 'Impossible de charger les inscriptions.');
+      }
+      try {
+        const msgSnap = await getDocs(query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(300)));
+        allMessages = msgSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (_) {
+        allMessages = [];
+        setEmptyRow('messages-body', 6, 'Impossible de charger les messages.');
+      }
+      populateFilterOptions();
+      applyFilters();
+      renderMessages(allMessages);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      ['inscriptions', 'messages', 'parcours'].forEach(id => document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab));
+    }));
+
+    ['filter-date-from', 'filter-date-to', 'filter-site', 'filter-status', 'filter-type'].forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
+    document.getElementById('reset-filters').addEventListener('click', () => { filterEls.from().value = ''; filterEls.to().value = ''; filterEls.site().value = ''; filterEls.status().value = ''; filterEls.type().value = ''; applyFilters(); });
+    document.getElementById('export-csv').addEventListener('click', exportCsv);
+    document.getElementById('logout-btn').addEventListener('click', async () => { try { await signOut(auth); } catch (_) {} window.location.href = 'login.html'; });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        const warn = document.getElementById('auth-warning');
+        warn.textContent = 'Session admin non detectee. Les donnees dependent des regles Firestore.';
+        warn.classList.remove('hidden');
+      }
+      await loadDashboard();
+    });
+  </script>
+</body>
+</html>
+

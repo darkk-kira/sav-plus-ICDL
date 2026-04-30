@@ -1,0 +1,1039 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | SAVOIR PLUS SCHOOL â€” Cotonou, BÃ©nin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../Assets/css/site.css" />
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { db, collection, addDoc, serverTimestamp } from "../Assets/js/firebase-services.js";
+        
+
+        window.sendContactMessage = async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const status = document.getElementById('form-status');
+
+            const nom = document.getElementById('nom').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const tel = document.getElementById('tel').value.trim();
+            const sujet = document.getElementById('sujet').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!nom || !email || !sujet || !message) {
+                showStatus('error', 'Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i>Envoi en cours...';
+
+            try {
+                await addDoc(collection(db, 'messages'), {
+                    nom, email, tel, sujet, message,
+                    lu: false,
+                    createdAt: serverTimestamp()
+                });
+                showStatus('success', 'âœ… Message envoyÃ© avec succÃ¨s ! Nous vous rÃ©pondrons dans les 24h.');
+                document.getElementById('contact-form').reset();
+            } catch (err) {
+                console.error(err);
+                showStatus('error', 'âŒ Une erreur est survenue. Veuillez rÃ©essayer ou nous appeler directement.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Envoyer le message';
+            }
+        };
+
+        function showStatus(type, msg) {
+            const el = document.getElementById('form-status');
+            el.className = type === 'success'
+                ? 'mt-4 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm flex items-start gap-2'
+                : 'mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2';
+            el.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} mt-0.5"></i><span>${msg}</span>`;
+            el.style.display = 'flex';
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#111827', dark: '#0b1220', light: '#374151' },
+                        accent: { DEFAULT: '#e11d48', dark: '#be123c', light: '#fb7185' },
+                        neutral: { dark: '#0f172a', mid: '#1f2937', light: '#f8fafc', muted: '#64748b' },
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #1a1a1a;
+        }
+
+        .topbar {
+            background: #0A2D6E;
+        }
+
+        #navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(10, 45, 110, 0.10);
+            transition: box-shadow 0.3s;
+        }
+
+        #navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(10, 45, 110, 0.18);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 220px;
+            border-top: 3px solid #C0392B;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border-radius: 0 0 8px 8px;
+            z-index: 200;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 11px 20px;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f0f4ff;
+            color: #1555C8;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #2c2c2c;
+            padding: 6px 0;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #C0392B;
+            transition: width 0.25s;
+        }
+
+        .nav-link:hover {
+            color: #1555C8;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #1555C8;
+        }
+
+        /* Hero */
+        .hero-banner {
+            background: linear-gradient(130deg, rgba(10, 45, 110, 0.97) 0%, rgba(21, 85, 200, 0.88) 60%, rgba(192, 57, 43, 0.55) 100%),
+                url('https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=1600&q=80') center/cover no-repeat;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+        }
+
+        .s-divider {
+            width: 52px;
+            height: 3px;
+            background: #C0392B;
+        }
+
+        .s-divider.mx {
+            margin: 12px auto 0;
+        }
+
+        .s-divider.left {
+            margin: 12px 0 0;
+        }
+
+        /* Info cards */
+        .info-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-card:hover {
+            border-color: #1555C8;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(21, 85, 200, 0.10);
+        }
+
+        /* Form inputs */
+        .form-input {
+            width: 100%;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            color: #1a1a1a;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: #1555C8;
+            box-shadow: 0 0 0 3px rgba(21, 85, 200, 0.10);
+        }
+
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .form-label span {
+            color: #C0392B;
+            margin-left: 2px;
+        }
+
+        /* Site tabs */
+        .site-tab {
+            flex: 1;
+            padding: 10px 16px;
+            text-align: center;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #6b7280;
+        }
+
+        .site-tab.active {
+            background: #1555C8;
+            color: #fff;
+            border-color: #1555C8;
+        }
+
+        .site-tab:hover:not(.active) {
+            border-color: #1555C8;
+            color: #1555C8;
+        }
+
+        /* Map container */
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .map-container iframe {
+            display: block;
+            width: 100%;
+        }
+
+        /* Horaires */
+        .horaire-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 13px;
+        }
+
+        .horaire-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Social links */
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            border-color: #1555C8;
+            background: #f0f4ff;
+            color: #1555C8;
+            transform: translateX(4px);
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* WhatsApp */
+        .wa-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            z-index: 999;
+            background: #25D366;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+            transition: transform 0.2s;
+        }
+
+        .wa-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: block;
+        }
+
+        #form-status {
+            display: none;
+        }
+
+        /* Map panels */
+        .map-panel {
+            display: none;
+        }
+
+        .map-panel.active {
+            display: block;
+        }
+    </style>
+    <link rel="stylesheet" href="../Assets/css/premium-ui.css" />
+</head>
+
+<body class="bg-white">
+
+    <!-- TOPBAR -->
+    <div class="topbar text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-5">
+                <a href="tel:+22969416666" class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-phone-alt text-red-400"></i> (+229) 69 41 66 66
+                </a>
+                <a href="mailto:school@savplus.net"
+                    class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-envelope text-red-400"></i> school@savplus.net
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hover:text-red-300 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-red-300 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+            <a href="../index.html" class="flex items-center gap-3 shrink-0">
+                <img src="../Assets/logo2.jpeg" alt="SAV+"
+                    class="h-10 w-10 rounded-lg object-contain border border-gray-100 bg-white" />
+                <div class="hidden sm:flex items-center gap-3">
+                    <div>
+                        <p class="font-bold text-sm leading-tight" style="color:#111827;">SAVOIR PLUS</p>
+                        <p class="text-gray-400 text-xs">SCHOOL</p>
+                    </div>
+                    <div class="h-8 w-px bg-gray-200"></div>
+                    <img src="../Assets/logo1.png" alt="ICDL" class="h-7 object-contain" />
+                </div>
+            </a>
+            <div class="hidden lg:flex items-center gap-7">
+                <a href="../index.html" class="nav-link">Accueil</a>
+                <a href="about.html" class="nav-link">Ã€ propos</a>
+                <div class="dropdown relative">
+                    <button class="nav-link flex items-center gap-1">
+                        Nos formations <i class="fas fa-chevron-down text-xs mt-0.5"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="formation-courte.html"><i class="fas fa-bolt text-accent mr-2"></i>Formations
+                            Express</a>
+                        <a href="formation-longue.html"><i
+                                class="fas fa-graduation-cap text-primary mr-2"></i>Formations Longues</a>
+                    </div>
+                </div>
+                <a href="certification.html" class="nav-link">Nos certifications</a>
+                <a href="inscription.html" class="nav-link">Inscription</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="http://application.savplus.net/" target="_blank"
+                    class="hidden sm:inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </a>
+                <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100" onclick="toggleMenu()" data-mobile-menu-toggle>
+                    <i class="fas fa-bars text-primary-dark text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden border-t border-gray-100 bg-white px-4 pb-4">
+            <a href="../index.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Accueil</a>
+            <a href="about.html" class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Ã€
+                propos</a>
+            <a href="formation-courte.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Formations
+                Express</a>
+            <a href="formation-longue.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Formations
+                Longues</a>
+            <a href="certification.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Nos
+                certifications</a>
+            <a href="inscription.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Inscription</a>
+            <a href="contact.html" class="block py-3 text-sm font-medium text-primary">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-banner relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-6 right-16 w-60 h-60 rounded-full bg-white opacity-5 blur-3xl"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 py-14 relative z-10">
+            <div class="flex items-center gap-2 text-white/50 text-xs mb-5">
+                <a href="../index.html" class="hover:text-white transition-colors">Accueil</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white/80">Contact</span>
+            </div>
+            <h1 class="font-display text-4xl md:text-5xl text-white leading-tight mb-3">
+                Contactez-<span class="text-yellow-300">nous</span>
+            </h1>
+            <p class="text-white/70 text-base max-w-xl leading-relaxed">
+                Une question sur nos formations, certifications ou inscriptions ?
+                Notre Ã©quipe est disponible et rÃ©pond dans les 24 heures.
+            </p>
+        </div>
+    </section>
+
+    <!-- CARTES INFO RAPIDES -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                <div class="info-card reveal reveal-delay-1">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-phone-alt text-primary text-lg"></i>
+                    </div>
+                    <h4 class="font-semibold text-neutral-dark text-sm mb-3">TÃ©lÃ©phone</h4>
+                    <a href="tel:+22920213759"
+                        class="block text-neutral-muted text-sm hover:text-primary transition-colors mb-1">
+                        (+229) 20 21 37 59
+                    </a>
+                    <a href="tel:+22969416666"
+                        class="block text-neutral-muted text-sm hover:text-primary transition-colors">
+                        (+229) 69 41 66 66
+                    </a>
+                </div>
+
+                <div class="info-card reveal reveal-delay-2">
+                    <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-envelope text-accent text-lg"></i>
+                    </div>
+                    <h4 class="font-semibold text-neutral-dark text-sm mb-3">Email</h4>
+                    <a href="mailto:school@savplus.net"
+                        class="block text-neutral-muted text-sm hover:text-primary transition-colors break-all">
+                        school@savplus.net
+                    </a>
+                    <p class="text-neutral-muted text-xs mt-2">RÃ©ponse sous 24h</p>
+                </div>
+
+                <div class="info-card reveal reveal-delay-3">
+                    <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fab fa-whatsapp text-green-600 text-lg"></i>
+                    </div>
+                    <h4 class="font-semibold text-neutral-dark text-sm mb-3">WhatsApp</h4>
+                    <a href="https://wa.me/22969416666" target="_blank"
+                        class="block text-neutral-muted text-sm hover:text-green-600 transition-colors mb-1">
+                        (+229) 69 41 66 66
+                    </a>
+                    <span class="inline-block bg-green-50 text-green-700 text-xs px-2 py-0.5 rounded-full font-medium">
+                        <i class="fas fa-circle text-xs mr-1" style="font-size:7px;"></i>En ligne
+                    </span>
+                </div>
+
+                <div class="info-card reveal reveal-delay-3">
+                    <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-clock text-amber-500 text-lg"></i>
+                    </div>
+                    <h4 class="font-semibold text-neutral-dark text-sm mb-3">Horaires d'ouverture</h4>
+                    <p class="text-neutral-muted text-xs">Lun â€“ Ven : <span class="font-semibold text-neutral-dark">8h00
+                            â€“ 18h00</span></p>
+                    <p class="text-neutral-muted text-xs mt-1">Samedi : <span
+                            class="font-semibold text-neutral-dark">8h00 â€“ 13h00</span></p>
+                    <p class="text-neutral-muted text-xs mt-1">Dimanche : <span class="text-red-500">FermÃ©</span></p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE + INFOS CENTRES -->
+    <section class="py-16 bg-neutral-light">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+
+                <!-- â”€â”€ Formulaire (3/5) â”€â”€ -->
+                <div class="lg:col-span-3 reveal">
+                    <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Formulaire de contact
+                    </p>
+                    <h2 class="font-display text-3xl text-neutral-dark mb-1">Envoyez-nous<br />un message</h2>
+                    <div class="s-divider left mb-8"></div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                        <form id="contact-form" onsubmit="sendContactMessage(event)" novalidate>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                                <div>
+                                    <label class="form-label" for="nom">Nom complet <span>*</span></label>
+                                    <input type="text" id="nom" class="form-input" placeholder="ex : Jean Dupont"
+                                        required />
+                                </div>
+                                <div>
+                                    <label class="form-label" for="email">Adresse email <span>*</span></label>
+                                    <input type="email" id="email" class="form-input" placeholder="votre@email.com"
+                                        required />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                                <div>
+                                    <label class="form-label" for="tel">TÃ©lÃ©phone</label>
+                                    <input type="tel" id="tel" class="form-input" placeholder="+229 XX XX XX XX" />
+                                </div>
+                                <div>
+                                    <label class="form-label" for="sujet">Sujet <span>*</span></label>
+                                    <select id="sujet" class="form-input" required>
+                                        <option value="">-- Choisir un sujet --</option>
+                                        <option value="inscription">Inscription / PrÃ©inscription</option>
+                                        <option value="formations-express">Renseignements Formations Express</option>
+                                        <option value="formations-longues">Renseignements Formations Longues</option>
+                                        <option value="certification">Certifications ICDL</option>
+                                        <option value="tarifs">Tarifs & Financement</option>
+                                        <option value="stage">Stage en entreprise</option>
+                                        <option value="autre">Autre demande</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="form-label" for="message">Votre message <span>*</span></label>
+                                <textarea id="message" class="form-input" rows="5"
+                                    placeholder="DÃ©crivez votre demande en dÃ©tail..." required
+                                    style="resize:vertical;"></textarea>
+                            </div>
+
+                            <!-- Centre concernÃ© -->
+                            <div class="mb-6">
+                                <label class="form-label">Centre concernÃ©</label>
+                                <div class="flex gap-3">
+                                    <label class="site-tab active" id="tab-godomey" onclick="selectSite('godomey')">
+                                        <input type="radio" name="centre" value="godomey" class="hidden" checked />
+                                        <i class="fas fa-map-marker-alt mr-1.5"></i>Godomey
+                                    </label>
+                                    <label class="site-tab" id="tab-akpakpa" onclick="selectSite('akpakpa')">
+                                        <input type="radio" name="centre" value="akpakpa" class="hidden" />
+                                        <i class="fas fa-map-marker-alt mr-1.5"></i>Akpakpa
+                                    </label>
+                                    <label class="site-tab" id="tab-tous" onclick="selectSite('tous')">
+                                        <input type="radio" name="centre" value="tous" class="hidden" />
+                                        <i class="fas fa-globe mr-1.5"></i>Les deux
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Consentement -->
+                            <div class="flex items-start gap-3 mb-6 p-4 bg-blue-50 rounded-xl">
+                                <input type="checkbox" id="consent" class="mt-0.5 accent-primary" required />
+                                <label for="consent" class="text-xs text-neutral-muted leading-relaxed cursor-pointer">
+                                    J'accepte que mes donnÃ©es soient utilisÃ©es pour traiter ma demande de contact.
+                                    Elles ne seront pas partagÃ©es avec des tiers.
+                                </label>
+                            </div>
+
+                            <button type="submit" id="submit-btn"
+                                class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold text-sm transition-all shadow-lg shadow-primary/20">
+                                <i class="fas fa-paper-plane"></i> Envoyer le message
+                            </button>
+
+                            <div id="form-status"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- â”€â”€ Infos centres (2/5) â”€â”€ -->
+                <div class="lg:col-span-2 space-y-6">
+
+                    <!-- Godomey -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal reveal-delay-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shrink-0">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-base font-semibold text-neutral-dark">Centre de Godomey
+                                </h4>
+                                <p class="text-xs text-neutral-muted">Site principal</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-neutral-muted leading-relaxed mb-3">
+                            <i class="fas fa-location-dot text-accent text-xs mr-2"></i>
+                            Godomey, prÃ¨s de la Boulangerie Saint Daniel, Cotonou â€” BÃ©nin
+                        </p>
+                        <div class="space-y-1.5 text-xs text-neutral-muted border-t border-gray-100 pt-3">
+                            <div class="horaire-row"><span>Lundi â€“ Vendredi</span><span
+                                    class="font-semibold text-neutral-dark">8h â€“ 18h</span></div>
+                            <div class="horaire-row"><span>Samedi</span><span class="font-semibold text-neutral-dark">8h
+                                    â€“ 13h</span></div>
+                            <div class="horaire-row"><span>Dimanche</span><span
+                                    class="text-red-500 font-medium">FermÃ©</span></div>
+                        </div>
+                        <a href="https://wa.me/22969416666?text=Bonjour, je souhaite des informations sur le centre de Godomey"
+                            target="_blank"
+                            class="mt-4 w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-xl text-xs font-semibold transition-all">
+                            <i class="fab fa-whatsapp text-sm"></i>Contacter ce centre via WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Akpakpa -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal reveal-delay-2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-accent rounded-xl flex items-center justify-center shrink-0">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-base font-semibold text-neutral-dark">Centre d'Akpakpa</h4>
+                                <p class="text-xs text-neutral-muted">Site secondaire</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-neutral-muted leading-relaxed mb-3">
+                            <i class="fas fa-location-dot text-accent text-xs mr-2"></i>
+                            Akpakpa, Carrefour La Roche, Cotonou â€” BÃ©nin
+                        </p>
+                        <div class="space-y-1.5 text-xs text-neutral-muted border-t border-gray-100 pt-3">
+                            <div class="horaire-row"><span>Lundi â€“ Vendredi</span><span
+                                    class="font-semibold text-neutral-dark">8h â€“ 18h</span></div>
+                            <div class="horaire-row"><span>Samedi</span><span class="font-semibold text-neutral-dark">8h
+                                    â€“ 13h</span></div>
+                            <div class="horaire-row"><span>Dimanche</span><span
+                                    class="text-red-500 font-medium">FermÃ©</span></div>
+                        </div>
+                        <a href="https://wa.me/22969416666?text=Bonjour, je souhaite des informations sur le centre d'Akpakpa"
+                            target="_blank"
+                            class="mt-4 w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-xl text-xs font-semibold transition-all">
+                            <i class="fab fa-whatsapp text-sm"></i>Contacter ce centre via WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- RÃ©seaux sociaux -->
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm reveal reveal-delay-3">
+                        <h4 class="font-display text-base font-semibold text-neutral-dark mb-4">Suivez-nous</h4>
+                        <div class="space-y-3">
+                            <a href="#" class="social-link">
+                                <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
+                                    <i class="fab fa-facebook-f text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">Facebook</p>
+                                    <p class="text-xs text-neutral-muted">Savoir Plus School</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-xs text-neutral-muted ml-auto"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <div class="w-9 h-9 bg-blue-700 rounded-lg flex items-center justify-center shrink-0">
+                                    <i class="fab fa-linkedin-in text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">LinkedIn</p>
+                                    <p class="text-xs text-neutral-muted">Savoir Plus School</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-xs text-neutral-muted ml-auto"></i>
+                            </a>
+                            <a href="https://wa.me/22969416666" target="_blank" class="social-link">
+                                <div class="w-9 h-9 bg-green-500 rounded-lg flex items-center justify-center shrink-0">
+                                    <i class="fab fa-whatsapp text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">WhatsApp</p>
+                                    <p class="text-xs text-neutral-muted">(+229) 69 41 66 66</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-xs text-neutral-muted ml-auto"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTE GOOGLE MAPS -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-8 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Nos localisations</p>
+                <h2 class="font-display text-3xl text-neutral-dark">Trouvez nos centres</h2>
+                <div class="s-divider mx mt-3 mb-6"></div>
+
+                <!-- Toggle centres -->
+                <div class="inline-flex gap-3 bg-gray-100 p-1.5 rounded-xl">
+                    <button onclick="showMap('godomey')" id="map-btn-godomey"
+                        class="px-5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-primary shadow-sm">
+                        <i class="fas fa-map-marker-alt mr-1.5"></i>Godomey
+                    </button>
+                    <button onclick="showMap('akpakpa')" id="map-btn-akpakpa"
+                        class="px-5 py-2 rounded-lg text-sm font-medium transition-all text-neutral-muted hover:text-primary">
+                        <i class="fas fa-map-marker-alt mr-1.5"></i>Akpakpa
+                    </button>
+                </div>
+            </div>
+
+            <!-- Map Godomey -->
+            <div id="map-godomey" class="map-panel active reveal">
+                <div class="map-container">
+                    <div class="bg-primary-dark text-white p-4 flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt text-yellow-300"></i>
+                        <div>
+                            <p class="font-semibold text-sm">Centre Savoir Plus School â€” Godomey</p>
+                            <p class="text-white/60 text-xs">PrÃ¨s de la Boulangerie Saint Daniel, Cotonou</p>
+                        </div>
+                        <a href="https://maps.google.com/?q=Godomey+Cotonou+Benin" target="_blank"
+                            class="ml-auto text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg transition-colors">
+                            <i class="fas fa-external-link-alt mr-1"></i>Ouvrir dans Maps
+                        </a>
+                    </div>
+                    <!-- Embed Google Maps â€” Godomey, Cotonou, BÃ©nin -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.887034892631!2d2.3387836!3d6.3647222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1023527c7a68e97d%3A0x7e93c0f1e9f7b4d0!2sGodomey%2C%20Cotonou%2C%20B%C3%A9nin!5e0!3m2!1sfr!2sfr!4v1700000000000"
+                        height="400" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div
+                    class="mt-4 p-4 bg-blue-50 rounded-xl border border-blue-100 flex flex-wrap items-center gap-4 text-sm">
+                    <span class="flex items-center gap-2 text-primary">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Point de repÃ¨re :</strong> PrÃ¨s de la Boulangerie Saint Daniel, Godomey
+                    </span>
+                    <a href="https://wa.me/22969416666?text=Bonjour, comment accÃ©der au centre de Godomey ?"
+                        target="_blank"
+                        class="ml-auto flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-green-600 transition-colors">
+                        <i class="fab fa-whatsapp"></i>Demander l'itinÃ©raire par WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Map Akpakpa -->
+            <div id="map-akpakpa" class="map-panel reveal">
+                <div class="map-container">
+                    <div class="bg-accent text-white p-4 flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt text-yellow-300"></i>
+                        <div>
+                            <p class="font-semibold text-sm">Centre Savoir Plus School â€” Akpakpa</p>
+                            <p class="text-white/70 text-xs">Carrefour La Roche, Cotonou</p>
+                        </div>
+                        <a href="https://maps.google.com/?q=Akpakpa+Cotonou+Benin" target="_blank"
+                            class="ml-auto text-xs bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg transition-colors">
+                            <i class="fas fa-external-link-alt mr-1"></i>Ouvrir dans Maps
+                        </a>
+                    </div>
+                    <!-- Embed Google Maps â€” Akpakpa, Cotonou, BÃ©nin -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.123456789!2d2.4100000!3d6.3500000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x102354abcd!2sAkpakpa%2C%20Cotonou%2C%20B%C3%A9nin!5e0!3m2!1sfr!2sfr!4v1700000000001"
+                        height="400" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div
+                    class="mt-4 p-4 bg-red-50 rounded-xl border border-red-100 flex flex-wrap items-center gap-4 text-sm">
+                    <span class="flex items-center gap-2 text-accent">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Point de repÃ¨re :</strong> Carrefour La Roche, Akpakpa
+                    </span>
+                    <a href="https://wa.me/22969416666?text=Bonjour, comment accÃ©der au centre d'Akpakpa ?"
+                        target="_blank"
+                        class="ml-auto flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-green-600 transition-colors">
+                        <i class="fab fa-whatsapp"></i>Demander l'itinÃ©raire par WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ RAPIDE -->
+    <section class="py-16 bg-neutral-light">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-10 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Questions rapides</p>
+                <h2 class="font-display text-3xl text-neutral-dark">Avant de nous Ã©crireâ€¦</h2>
+                <div class="s-divider mx mt-3"></div>
+            </div>
+            <div class="space-y-4 reveal">
+                <div class="bg-white rounded-xl p-5 border border-gray-100">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fas fa-question text-primary text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-neutral-dark mb-1">Comment s'inscrire Ã  une formation ?
+                            </p>
+                            <p class="text-neutral-muted text-xs leading-relaxed">Remplissez notre formulaire
+                                d'inscription en ligne ou venez directement dans l'un de nos centres avec vos documents.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fas fa-question text-primary text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-neutral-dark mb-1">Quels sont les frais d'inscription ?
+                            </p>
+                            <p class="text-neutral-muted text-xs leading-relaxed">Les tarifs varient selon la formation
+                                choisie. Contactez-nous directement par WhatsApp ou tÃ©lÃ©phone pour obtenir un devis
+                                personnalisÃ©.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fas fa-question text-primary text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-neutral-dark mb-1">Quand commence la prochaine rentrÃ©e
+                                ?</p>
+                            <p class="text-neutral-muted text-xs leading-relaxed">Les rentrÃ©es ont lieu rÃ©guliÃ¨rement
+                                tout au long de l'annÃ©e. Consultez notre page Formations ou demandez-nous les prochaines
+                                dates disponibles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-16 pb-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xs">SAV+</span>
+                        </div>
+                        <span class="text-white font-bold">SAVOIR PLUS SCHOOL</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-4">Centre de formation certifiÃ© ICDL Ã  Cotonou,
+                        BÃ©nin.</p>
+                    <div class="space-y-2 text-sm text-white/60">
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 text-accent shrink-0"></i>(+229)
+                            20 21 37 59</p>
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 text-accent shrink-0"></i>(+229)
+                            69 41 66 66</p>
+                        <p class="flex items-start gap-2"><i
+                                class="fas fa-envelope mt-0.5 text-accent shrink-0"></i>school@savplus.net</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Liens utiles</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="../index.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Accueil</a></li>
+                        <li><a href="about.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Ã€ propos</a></li>
+                        <li><a href="formation-courte.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Formations Express</a></li>
+                        <li><a href="formation-longue.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Formations Longues</a></li>
+                        <li><a href="inscription.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Inscription</a></li>
+                        <li><a href="contact.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Nos Certifications</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="certification.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. en Bureautique</a></li>
+                        <li><a href="certification.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. en Design</a></li>
+                        <li><a href="certification.html" class="hover:text-white flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. Digital & Web</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Newsletter</h4>
+                    <p class="text-white/50 text-sm mb-4">Recevez nos actualitÃ©s et dates de rentrÃ©e.</p>
+                    <form class="flex gap-2" onsubmit="return false;">
+                        <input type="email" placeholder="votre@email.com"
+                            class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-white text-sm placeholder-white/40 focus:outline-none focus:border-primary-light" />
+                        <button class="bg-accent hover:bg-accent-dark text-white px-3 py-2.5 rounded-lg text-sm">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-8 gap-3">
+                <p class="text-white/40 text-xs">Â© Copyright 2024 â€” Tous Droits RÃ©servÃ©s â€” SAVOIR PLUS SCHOOL</p>
+                <div class="flex items-center gap-3">
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center"><i
+                            class="fab fa-facebook-f text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center"><i
+                            class="fab fa-linkedin-in text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center"><i
+                            class="fab fa-whatsapp text-xs"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/22969416666" target="_blank" class="wa-btn">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <script>
+        window.addEventListener("scroll", () => {
+            document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 30);
+        });
+        function toggleMenu() {
+            document.getElementById("mobile-menu").classList.toggle("open");
+        }
+
+        // SÃ©lection centre dans le formulaire
+        function selectSite(site) {
+            ['godomey', 'akpakpa', 'tous'].forEach(s => {
+                document.getElementById('tab-' + s).classList.remove('active');
+            });
+            document.getElementById('tab-' + site).classList.add('active');
+        }
+
+        // Switcher de carte
+        function showMap(site) {
+            document.querySelectorAll('.map-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('map-' + site).classList.add('active');
+            ['godomey', 'akpakpa'].forEach(s => {
+                const btn = document.getElementById('map-btn-' + s);
+                if (s === site) {
+                    btn.classList.add('bg-white', 'text-primary', 'shadow-sm');
+                    btn.classList.remove('text-neutral-muted');
+                } else {
+                    btn.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+                    btn.classList.add('text-neutral-muted');
+                }
+            });
+        }
+
+        // Reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(el => {
+                if (el.isIntersecting) { el.target.classList.add("visible"); observer.unobserve(el.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    </script>
+    <script src="../Assets/js/site.js" defer></script>
+</body>
+
+</html>
+
+

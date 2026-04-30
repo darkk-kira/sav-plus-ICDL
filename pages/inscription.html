@@ -1,0 +1,1138 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription | SAVOIR PLUS SCHOOL â€” Cotonou, BÃ©nin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../Assets/css/site.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#111827', dark: '#0b1220', light: '#374151' },
+                        accent: { DEFAULT: '#e11d48', dark: '#be123c', light: '#fb7185' },
+                        neutral: { dark: '#0f172a', mid: '#1f2937', light: '#f8fafc', muted: '#64748b' },
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8faff;
+        }
+
+        .topbar {
+            background: #0A2D6E;
+        }
+
+        #navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(10, 45, 110, .10);
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #2c2c2c;
+            padding: 6px 0;
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #C0392B;
+            transition: width .25s;
+        }
+
+        .nav-link:hover {
+            color: #1555C8;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 220px;
+            border-top: 3px solid #C0392B;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            border-radius: 0 0 8px 8px;
+            z-index: 200;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 11px 20px;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f0f4ff;
+            color: #1555C8;
+        }
+
+        /* Hero */
+        .hero-banner {
+            background: linear-gradient(110deg, rgba(10, 45, 110, .93) 0%, rgba(21, 85, 200, .82) 60%, rgba(10, 45, 110, .70) 100%),
+                url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1600&q=80') center/cover no-repeat;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Stepper */
+        .step-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            color: #9ca3af;
+            background: #fff;
+            transition: all .3s;
+        }
+
+        .step-circle.active {
+            border-color: #1555C8;
+            color: #1555C8;
+            background: #EBF3FF;
+        }
+
+        .step-circle.done {
+            border-color: #1555C8;
+            background: #1555C8;
+            color: #fff;
+        }
+
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: #e5e7eb;
+            transition: background .3s;
+        }
+
+        .step-line.done {
+            background: #1555C8;
+        }
+
+        /* Form inputs */
+        .f-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            background: #fff;
+        }
+
+        .f-input:focus {
+            border-color: #1555C8;
+            box-shadow: 0 0 0 3px rgba(21, 85, 200, .10);
+        }
+
+        .f-input.error {
+            border-color: #C0392B;
+        }
+
+        .f-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+
+        .f-error {
+            font-size: 11px;
+            color: #C0392B;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* Type cards */
+        .type-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px 16px;
+            cursor: pointer;
+            transition: all .25s;
+            text-align: center;
+            background: #fff;
+        }
+
+        .type-card:hover {
+            border-color: #1555C8;
+            background: #f0f6ff;
+        }
+
+        .type-card.selected {
+            border-color: #1555C8;
+            background: #EBF3FF;
+        }
+
+        .type-card.selected .tc-icon {
+            background: #1555C8;
+            color: #fff;
+        }
+
+        .tc-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin: 0 auto 12px;
+            background: #f3f4f6;
+            color: #6b7280;
+            transition: all .25s;
+        }
+
+        /* PiÃ¨ces requises */
+        .piece-item {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .piece-item:last-child {
+            border: none;
+        }
+
+        /* Progress bar */
+        #progress-bar {
+            transition: width .4s ease;
+        }
+
+        /* Step panels */
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        /* Animation */
+        .slide-in {
+            animation: slideIn .35s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Success */
+        .success-panel {
+            display: none;
+        }
+
+        .success-panel.show {
+            display: block;
+        }
+
+        .confetti-icon {
+            animation: pop .5s ease;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0)
+            }
+
+            70% {
+                transform: scale(1.2)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: block;
+        }
+
+        .wa-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            z-index: 999;
+            background: #25D366;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, .45);
+        }
+    </style>
+    <link rel="stylesheet" href="../Assets/css/premium-ui.css" />
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-5">
+                <a href="tel:+22969416666" class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-phone-alt"></i> (+229) 69 41 66 66
+                </a>
+                <a href="mailto:school@savplus.net"
+                    class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-envelope"></i> school@savplus.net
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hover:text-red-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-red-300"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+            <a href="../index.html" class="flex items-center gap-3 shrink-0">
+                <img src="../Assets/logo2.jpeg" alt="SAV+"
+                    class="h-10 w-10 rounded-lg object-contain border border-gray-100 bg-white" />
+                <div class="hidden sm:flex items-center gap-3">
+                    <div>
+                        <p class="font-bold text-sm leading-tight" style="color:#111827;">SAVOIR PLUS</p>
+                        <p class="text-gray-400 text-xs">SCHOOL</p>
+                    </div>
+                    <div class="h-8 w-px bg-gray-200"></div>
+                    <img src="../Assets/logo1.png" alt="ICDL" class="h-7 object-contain" />
+                </div>
+            </a>
+            <div class="hidden lg:flex items-center gap-7">
+                <a href="../index.html" class="nav-link">Accueil</a>
+                <a href="about.html" class="nav-link">Ã€ propos</a>
+                <div class="dropdown relative">
+                    <button class="nav-link flex items-center gap-1">Nos formations <i
+                            class="fas fa-chevron-down text-xs mt-0.5"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="formation-courte.html"><i class="fas fa-bolt text-accent mr-2"></i>Formations
+                            Express</a>
+                        <a href="formation-longue.html"><i
+                                class="fas fa-graduation-cap text-primary mr-2"></i>Formations Longues</a>
+                    </div>
+                </div>
+                <a href="certification.html" class="nav-link">Nos certifications</a>
+                <a href="inscription.html" class="nav-link" style="color:#1555C8;">Inscription</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="http://application.savplus.net/" target="_blank"
+                    class="hidden sm:inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </a>
+                <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100"
+                    onclick="document.getElementById('mobile-menu').classList.toggle('open')" data-mobile-menu-toggle>
+                    <i class="fas fa-bars text-primary-dark text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden border-t border-gray-100 bg-white px-4 pb-4">
+            <a href="../index.html" class="block py-3 text-sm border-b border-gray-100 hover:text-primary">Accueil</a>
+            <a href="formation-courte.html"
+                class="block py-3 text-sm border-b border-gray-100 hover:text-primary">Formations Express</a>
+            <a href="formation-longue.html"
+                class="block py-3 text-sm border-b border-gray-100 hover:text-primary">Formations Longues</a>
+            <a href="certification.html"
+                class="block py-3 text-sm border-b border-gray-100 hover:text-primary">Certifications</a>
+            <a href="inscription.html" class="block py-3 text-sm text-primary border-b border-gray-100">Inscription</a>
+            <a href="contact.html" class="block py-3 text-sm hover:text-primary">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-banner">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="flex items-center gap-2 text-white/50 text-xs mb-4">
+                <a href="../index.html" class="hover:text-white">Accueil</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white/80">Inscription</span>
+            </div>
+            <div
+                class="inline-flex items-center gap-2 bg-white/12 border border-white/25 rounded-full px-4 py-1.5 mb-4">
+                <i class="fas fa-user-plus text-green-400 text-xs"></i>
+                <span class="text-white text-xs font-semibold tracking-wider uppercase">Formulaire d'inscription en
+                    ligne</span>
+            </div>
+            <h1 class="font-display text-4xl md:text-5xl text-white leading-tight mb-3">
+                Rejoindre <span class="text-accent">SAV+ School</span>
+            </h1>
+            <p class="text-white/75 text-base max-w-lg leading-relaxed">
+                Remplissez ce formulaire. Notre Ã©quipe vous contactera sous 24h pour confirmer votre dossier.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <!-- â•â• FORMULAIRE (2/3) â•â• -->
+            <div class="lg:col-span-2">
+
+                <!-- Barre de progression -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <!-- Step 1 -->
+                        <div id="s1-circle" class="step-circle active">1</div>
+                        <div class="flex-1">
+                            <p id="s1-label" class="text-xs font-semibold text-primary">Ã‰tape 1</p>
+                            <p class="text-xs text-neutral-muted">Choix de la formation</p>
+                        </div>
+                        <div id="line-1" class="step-line w-16"></div>
+                        <!-- Step 2 -->
+                        <div id="s2-circle" class="step-circle">2</div>
+                        <div class="flex-1">
+                            <p id="s2-label" class="text-xs font-semibold text-neutral-muted">Ã‰tape 2</p>
+                            <p class="text-xs text-neutral-muted">Vos informations</p>
+                        </div>
+                        <div id="line-2" class="step-line w-16"></div>
+                        <!-- Step 3 -->
+                        <div id="s3-circle" class="step-circle">
+                            <i class="fas fa-check text-xs"></i>
+                        </div>
+                        <div>
+                            <p id="s3-label" class="text-xs font-semibold text-neutral-muted">Confirmation</p>
+                        </div>
+                    </div>
+                    <!-- Barre -->
+                    <div class="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-primary rounded-full" style="width:33%"></div>
+                    </div>
+                </div>
+
+                <!-- â•â•â• Ã‰TAPE 1 â•â•â• -->
+                <div id="step1" class="step-panel active slide-in">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
+                        <h2 class="font-display text-2xl text-neutral-dark mb-1">Choisissez votre formation</h2>
+                        <p class="text-neutral-muted text-sm mb-8">SÃ©lectionnez d'abord le type de formation qui vous
+                            convient.</p>
+
+                        <!-- Type de formation -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                            <div class="type-card" onclick="selectType('express', this)">
+                                <div class="tc-icon"><i class="fas fa-bolt"></i></div>
+                                <h3 class="font-semibold text-neutral-dark text-sm mb-1">Formation Express</h3>
+                                <p class="text-neutral-muted text-xs">14h Ã  75h Â· CompÃ©tences immÃ©diates</p>
+                            </div>
+                            <div class="type-card" onclick="selectType('longue', this)">
+                                <div class="tc-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <h3 class="font-semibold text-neutral-dark text-sm mb-1">Formation Longue</h3>
+                                <p class="text-neutral-muted text-xs">3 mois cours + 2 mois stage</p>
+                            </div>
+                            <div class="type-card" onclick="selectType('certification', this)">
+                                <div class="tc-icon"><i class="fas fa-certificate"></i></div>
+                                <h3 class="font-semibold text-neutral-dark text-sm mb-1">Certification ICDL</h3>
+                                <p class="text-neutral-muted text-xs">Examen officiel 45 min</p>
+                            </div>
+                        </div>
+                        <p id="type-error" class="text-xs text-accent mb-4" style="display:none;">
+                            <i class="fas fa-exclamation-circle mr-1"></i>Veuillez sÃ©lectionner un type de formation.
+                        </p>
+
+                        <!-- Formation spÃ©cifique -->
+                        <div id="formation-select-wrap" class="mb-6" style="display:none;">
+                            <label class="f-label">Formation souhaitÃ©e *</label>
+                            <select id="formation-select" class="f-input">
+                                <option value="">â€” SÃ©lectionner â€”</option>
+                            </select>
+                            <p id="formation-error" class="f-error"><i
+                                    class="fas fa-exclamation-circle mr-1"></i>Choisissez une formation.</p>
+                        </div>
+
+                        <!-- Site -->
+                        <div class="mb-6">
+                            <label class="f-label">Centre souhaitÃ© *</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="type-card" onclick="selectSite('Godomey', this)" id="site-godomey">
+                                    <i class="fas fa-map-marker-alt text-accent mb-2 block text-xl"></i>
+                                    <h3 class="font-semibold text-neutral-dark text-sm">Godomey</h3>
+                                    <p class="text-xs text-neutral-muted mt-1">AprÃ¨s la Boulangerie Saint Daniel</p>
+                                </div>
+                                <div class="type-card" onclick="selectSite('Akpakpa', this)" id="site-akpakpa">
+                                    <i class="fas fa-map-marker-alt text-accent mb-2 block text-xl"></i>
+                                    <h3 class="font-semibold text-neutral-dark text-sm">Akpakpa</h3>
+                                    <p class="text-xs text-neutral-muted mt-1">Carrefour La Roche, Rue de NSIA</p>
+                                </div>
+                            </div>
+                            <p id="site-error" class="text-xs text-accent mt-2" style="display:none;">
+                                <i class="fas fa-exclamation-circle mr-1"></i>Veuillez choisir un centre.
+                            </p>
+                        </div>
+
+                        <!-- Niveau + Situation -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <div>
+                                <label class="f-label">Niveau d'Ã©tudes *</label>
+                                <select id="niveau" class="f-input">
+                                    <option value="">â€” SÃ©lectionner â€”</option>
+                                    <option>Aucun diplÃ´me</option>
+                                    <option>BEPC / Brevet</option>
+                                    <option>BAC</option>
+                                    <option>BAC+2 / BTS / DUT</option>
+                                    <option>BAC+3 / Licence</option>
+                                    <option>BAC+4 / MaÃ®trise</option>
+                                    <option>BAC+5 / Master</option>
+                                    <option>Doctorat</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="f-label">Situation actuelle *</label>
+                                <select id="situation" class="f-input">
+                                    <option value="">â€” SÃ©lectionner â€”</option>
+                                    <option>Ã‰tudiant(e)</option>
+                                    <option>En recherche d'emploi</option>
+                                    <option>SalariÃ©(e)</option>
+                                    <option>Entrepreneur / Freelance</option>
+                                    <option>Fonctionnaire</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="goToStep2()"
+                            class="w-full bg-primary hover:bg-primary-dark text-white py-3.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            Continuer <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- â•â•â• Ã‰TAPE 2 â•â•â• -->
+                <div id="step2" class="step-panel">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
+                        <h2 class="font-display text-2xl text-neutral-dark mb-1">Vos informations personnelles</h2>
+                        <p class="text-neutral-muted text-sm mb-8">Ces informations resteront confidentielles et
+                            serviront uniquement Ã  votre dossier.</p>
+
+                        <!-- CivilitÃ© -->
+                        <div class="mb-5">
+                            <label class="f-label">CivilitÃ© *</label>
+                            <div class="flex gap-5">
+                                <label class="flex items-center gap-2 cursor-pointer text-sm">
+                                    <input type="radio" name="civilite" value="M." class="accent-primary w-4 h-4" />
+                                    Monsieur
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer text-sm">
+                                    <input type="radio" name="civilite" value="Mme" class="accent-primary w-4 h-4" />
+                                    Madame
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer text-sm">
+                                    <input type="radio" name="civilite" value="Mlle" class="accent-primary w-4 h-4" />
+                                    Mademoiselle
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Nom + PrÃ©nom -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="f-label">Nom de famille *</label>
+                                <input type="text" id="nom" placeholder="Ex : ADJOVI" class="f-input" />
+                                <p class="f-error" id="nom-error">Ce champ est requis.</p>
+                            </div>
+                            <div>
+                                <label class="f-label">PrÃ©nom *</label>
+                                <input type="text" id="prenom" placeholder="Ex : Koffi" class="f-input" />
+                                <p class="f-error" id="prenom-error">Ce champ est requis.</p>
+                            </div>
+                        </div>
+
+                        <!-- Date + Lieu de naissance -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="f-label">Date de naissance</label>
+                                <input type="date" id="ddn" class="f-input" />
+                            </div>
+                            <div>
+                                <label class="f-label">Lieu de naissance</label>
+                                <input type="text" id="lieu-naissance" placeholder="Ex : Cotonou" class="f-input" />
+                            </div>
+                        </div>
+
+                        <!-- Email + TÃ©lÃ©phone -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="f-label">Email *</label>
+                                <input type="email" id="email" placeholder="votre@email.com" class="f-input" />
+                                <p class="f-error" id="email-error">Email invalide.</p>
+                            </div>
+                            <div>
+                                <label class="f-label">TÃ©lÃ©phone *</label>
+                                <input type="tel" id="tel" placeholder="+229 6X XX XX XX" class="f-input" />
+                                <p class="f-error" id="tel-error">Ce champ est requis.</p>
+                            </div>
+                        </div>
+
+                        <!-- TÃ©lÃ©phone urgence + Adresse -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="f-label">TÃ©lÃ©phone d'urgence</label>
+                                <input type="tel" id="tel-urgence" placeholder="+229 6X XX XX XX" class="f-input" />
+                            </div>
+                            <div>
+                                <label class="f-label">NationalitÃ©</label>
+                                <input type="text" id="nationalite" placeholder="Ex : BÃ©ninoise" class="f-input" />
+                            </div>
+                        </div>
+
+                        <!-- Adresse -->
+                        <div class="mb-5">
+                            <label class="f-label">Adresse de rÃ©sidence</label>
+                            <input type="text" id="adresse" placeholder="Quartier, rue, ville" class="f-input" />
+                        </div>
+
+                        <!-- Comment connu + Motivation -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="f-label">Comment avez-vous connu SAV+ School ?</label>
+                                <select id="comment-connu" class="f-input">
+                                    <option value="">â€” SÃ©lectionner â€”</option>
+                                    <option>Bouche Ã  oreille</option>
+                                    <option>RÃ©seaux sociaux (Facebook)</option>
+                                    <option>RÃ©seaux sociaux (LinkedIn)</option>
+                                    <option>WhatsApp</option>
+                                    <option>Affichage / Flyer</option>
+                                    <option>Recommandation d'un ancien Ã©tudiant</option>
+                                    <option>Recherche Google</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="f-label">Votre objectif principal</label>
+                                <select id="motivation" class="f-input">
+                                    <option value="">â€” SÃ©lectionner â€”</option>
+                                    <option>Trouver un emploi</option>
+                                    <option>Changer de carriÃ¨re</option>
+                                    <option>AmÃ©liorer mes compÃ©tences</option>
+                                    <option>CrÃ©er mon entreprise</option>
+                                    <option>Obtenir un certificat</option>
+                                    <option>DÃ©veloppement personnel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Message libre -->
+                        <div class="mb-8">
+                            <label class="f-label">Message / Informations supplÃ©mentaires</label>
+                            <textarea id="message-libre" rows="3"
+                                placeholder="Partagez-nous toute information utile pour votre dossier..."
+                                class="f-input" style="resize:vertical;"></textarea>
+                        </div>
+
+                        <!-- Boutons navigation -->
+                        <div class="flex gap-4">
+                            <button onclick="goToStep1()"
+                                class="flex-1 border-2 border-gray-200 text-neutral-muted hover:border-primary hover:text-primary py-3.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-arrow-left"></i> Retour
+                            </button>
+                            <button onclick="submitForm()" id="submit-btn"
+                                class="flex-2 bg-accent hover:bg-accent-dark text-white py-3.5 px-8 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Envoyer ma demande
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- â•â•â• CONFIRMATION â•â•â• -->
+                <div id="step-success" class="success-panel">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-10 text-center">
+                        <div
+                            class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 confetti-icon">
+                            <i class="fas fa-check-circle text-green-500 text-4xl"></i>
+                        </div>
+                        <h2 class="font-display text-3xl text-neutral-dark mb-3">Demande envoyÃ©e ! ðŸŽ‰</h2>
+                        <p class="text-neutral-muted text-sm leading-relaxed mb-6 max-w-md mx-auto">
+                            Votre dossier a Ã©tÃ© bien reÃ§u. Notre Ã©quipe vous contactera dans les <strong>24
+                                heures</strong>
+                            pour confirmer votre inscription.
+                        </p>
+
+                        <!-- NumÃ©ro de dossier -->
+                        <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 mb-8 max-w-sm mx-auto">
+                            <p class="text-xs text-primary font-semibold uppercase tracking-wider mb-1">NumÃ©ro de
+                                dossier</p>
+                            <p id="num-dossier" class="font-display text-2xl text-primary-dark font-bold">SAV-XXXXXXXX
+                            </p>
+                            <p class="text-xs text-neutral-muted mt-2">Conservez ce numÃ©ro pour le suivi de votre
+                                dossier.</p>
+                        </div>
+
+                        <!-- Prochaines Ã©tapes -->
+                        <div class="text-left bg-neutral-light rounded-xl p-5 mb-8 max-w-md mx-auto">
+                            <p class="font-semibold text-neutral-dark text-sm mb-4">Prochaines Ã©tapes :</p>
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3">
+                                    <div
+                                        class="w-6 h-6 bg-primary rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                        <span class="text-white text-xs font-bold">1</span>
+                                    </div>
+                                    <p class="text-sm text-neutral-muted">Notre Ã©quipe vous appellera sous 24h pour
+                                        confirmer votre dossier.</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div
+                                        class="w-6 h-6 bg-primary rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                        <span class="text-white text-xs font-bold">2</span>
+                                    </div>
+                                    <p class="text-sm text-neutral-muted">PrÃ©parez les piÃ¨ces requises (voir liste
+                                        ci-contre).</p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div
+                                        class="w-6 h-6 bg-accent rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                                        <span class="text-white text-xs font-bold">3</span>
+                                    </div>
+                                    <p class="text-sm text-neutral-muted">DÃ©posez votre dossier physiquement au centre
+                                        choisi le jour de la rentrÃ©e.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a href="../index.html"
+                                class="inline-flex items-center gap-2 bg-primary text-white px-7 py-3 rounded-xl text-sm font-semibold">
+                                <i class="fas fa-home"></i> Retour Ã  l'accueil
+                            </a>
+                            <a href="https://wa.me/22969416666" target="_blank"
+                                class="inline-flex items-center gap-2 bg-green-500 text-white px-7 py-3 rounded-xl text-sm font-semibold">
+                                <i class="fab fa-whatsapp"></i> Nous contacter sur WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- â•â• SIDEBAR (1/3) â•â• -->
+            <div class="space-y-6">
+
+                <!-- PiÃ¨ces requises -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-folder-open text-primary text-sm"></i>
+                        </div>
+                        <h3 class="font-semibold text-neutral-dark text-sm">PiÃ¨ces Ã  fournir</h3>
+                    </div>
+                    <p class="text-xs text-neutral-muted mb-4 leading-relaxed">Ã€ dÃ©poser physiquement le jour de la
+                        rentrÃ©e au centre choisi.</p>
+                    <div>
+                        <div class="piece-item">
+                            <i class="fas fa-check-circle text-primary text-xs mt-0.5 shrink-0"></i>
+                            <p class="text-xs text-neutral-muted">1 photo d'identitÃ© rÃ©cente</p>
+                        </div>
+                        <div class="piece-item">
+                            <i class="fas fa-check-circle text-primary text-xs mt-0.5 shrink-0"></i>
+                            <p class="text-xs text-neutral-muted">Photocopie de la carte nationale d'identitÃ© ou
+                                passeport</p>
+                        </div>
+                        <div class="piece-item">
+                            <i class="fas fa-check-circle text-primary text-xs mt-0.5 shrink-0"></i>
+                            <p class="text-xs text-neutral-muted">Photocopie du dernier diplÃ´me obtenu</p>
+                        </div>
+                        <div class="piece-item">
+                            <i class="fas fa-check-circle text-primary text-xs mt-0.5 shrink-0"></i>
+                            <p class="text-xs text-neutral-muted">Extrait de naissance (moins de 3 mois)</p>
+                        </div>
+                        <div class="piece-item">
+                            <i class="fas fa-check-circle text-accent text-xs mt-0.5 shrink-0"></i>
+                            <p class="text-xs text-neutral-muted">Frais d'inscription (renseignez-vous au centre)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Besoin d'aide -->
+                <div class="bg-primary-dark rounded-2xl p-6 text-white">
+                    <div class="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-headset text-white text-lg"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2 text-sm">Besoin d'aide ?</h3>
+                    <p class="text-white/70 text-xs leading-relaxed mb-4">Notre Ã©quipe est disponible pour rÃ©pondre Ã 
+                        toutes vos questions.</p>
+                    <a href="https://wa.me/22969416666" target="_blank"
+                        class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2.5 rounded-lg text-xs font-semibold transition-colors mb-2">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="tel:+22969416666"
+                        class="flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white px-4 py-2.5 rounded-lg text-xs font-semibold transition-colors">
+                        <i class="fas fa-phone"></i> (+229) 69 41 66 66
+                    </a>
+                </div>
+
+                <!-- Prochaines rentrÃ©es -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calendar text-accent text-sm"></i>
+                        </div>
+                        <h3 class="font-semibold text-neutral-dark text-sm">Prochaines rentrÃ©es</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 bg-neutral-light rounded-lg">
+                            <i class="fas fa-map-marker-alt text-accent text-xs mt-0.5 shrink-0"></i>
+                            <div>
+                                <p class="text-xs font-semibold text-neutral-dark">Godomey</p>
+                                <p class="text-xs text-neutral-muted">Formation Longue â€” 3 mois</p>
+                                <span class="text-xs text-green-600 font-semibold">Inscriptions ouvertes</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-neutral-light rounded-lg">
+                            <i class="fas fa-map-marker-alt text-accent text-xs mt-0.5 shrink-0"></i>
+                            <div>
+                                <p class="text-xs font-semibold text-neutral-dark">Akpakpa</p>
+                                <p class="text-xs text-neutral-muted">Certification ICDL â€” 5h</p>
+                                <span class="text-xs text-green-600 font-semibold">Inscriptions ouvertes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+        <!-- FOOTER -->
+    <footer class="pt-16 pb-8 bg-gray-900 mt-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <img src="../Assets/logo2.jpeg" alt="SAV+" class="w-10 h-10 rounded-lg object-contain bg-white p-0.5" />
+                        <span class="text-white font-bold text-sm">SAVOIR PLUS SCHOOL</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-5">Centre de formation certifié ICDL à Cotonou, Bénin.</p>
+                    <div class="space-y-2 text-sm text-white/60">
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 shrink-0" style="color:#C0392B;"></i>(+229) 20 21 37 59</p>
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 shrink-0" style="color:#C0392B;"></i>(+229) 69 41 66 66</p>
+                        <p class="flex items-start gap-2"><i class="fas fa-envelope mt-0.5 shrink-0" style="color:#C0392B;"></i>school@savplus.net</p>
+                        <p class="flex items-start gap-2"><i class="fas fa-map-marker-alt mt-0.5 shrink-0" style="color:#C0392B;"></i>08 BP 0053 Cotonou BENIN</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Liens utiles</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="../index.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Accueil</a></li>
+                        <li><a href="about.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>À propos</a></li>
+                        <li><a href="formation-courte.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Formations Express</a></li>
+                        <li><a href="formation-longue.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Formations Longues</a></li>
+                        <li><a href="inscription.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Inscription</a></li>
+                        <li><a href="contact.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Nos Certifications</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="certification.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Certif. Bureautique</a></li>
+                        <li><a href="certification.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Certif. Design</a></li>
+                        <li><a href="certification.html" class="hover:text-white flex items-center gap-2"><i class="fas fa-chevron-right text-xs" style="color:#C0392B;"></i>Certif. Digital &amp; Web</a></li>
+                    </ul>
+                    <div class="mt-6">
+                        <img src="../Assets/logo1.png" alt="ICDL" class="h-8 object-contain opacity-70 hover:opacity-100 transition-opacity" />
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Newsletter</h4>
+                    <p class="text-white/50 text-sm mb-4">Recevez nos actualités et dates de rentrée.</p>
+                    <form class="flex gap-2" onsubmit="return false;">
+                        <input type="email" placeholder="votre@email.com"
+                            class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-white text-sm placeholder-white/40 focus:outline-none focus:border-primary-light" />
+                        <button class="bg-accent hover:bg-accent-dark text-white px-3 py-2.5 rounded-lg text-sm">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-8 gap-3">
+                <p class="text-white/40 text-xs">© Copyright 2024 — Tous Droits Réservés — SAVOIR PLUS SCHOOL</p>
+                <div class="flex items-center gap-3">
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center"><i
+                            class="fab fa-facebook-f text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center"><i
+                            class="fab fa-linkedin-in text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center"><i
+                            class="fab fa-whatsapp text-xs"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/22969416666" target="_blank" class="wa-btn">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- â•â•â•â• FIREBASE JAVASCRIPT â•â•â•â• -->
+    <script type="module">
+        import { db, collection, addDoc, serverTimestamp } from "../Assets/js/firebase-services.js";
+        
+
+        // â”€â”€ Listes de formations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        const formationsMap = {
+            express: [
+                "Marketing Digital",
+                "Community Management",
+                "Maintenance Informatique & RÃ©seau",
+                "Outils Informatiques & Internet",
+                "Infographie / Design Graphique",
+                "DÃ©veloppement Web (Express)",
+                "Bureautique AvancÃ©e"
+            ],
+            longue: [
+                "DÃ©veloppement Web (3 mois + stage)",
+                "Design Graphique & Infographie (3 mois + stage)",
+                "Marketing Digital (3 mois + stage)",
+                "Entrepreneuriat & Management des PMO"
+            ],
+            certification: [
+                "Certification ICDL â€” Bureautique",
+                "Certification ICDL â€” Design",
+                "Certification ICDL â€” Digital & Web"
+            ]
+        };
+
+        // â”€â”€ Variables globales â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        let selectedType = "";
+        let selectedSite = "";
+
+        window.selectType = function (type, el) {
+            selectedType = type;
+            document.querySelectorAll(".type-card").forEach(c => {
+                if (c.onclick && c.onclick.toString().includes("selectType")) {
+                    c.classList.remove("selected");
+                }
+            });
+            el.classList.add("selected");
+            document.getElementById("type-error").style.display = "none";
+
+            // Peuple le select de formations
+            const wrap = document.getElementById("formation-select-wrap");
+            const select = document.getElementById("formation-select");
+            select.innerHTML = '<option value="">â€” SÃ©lectionner â€”</option>';
+            formationsMap[type].forEach(f => {
+                const opt = document.createElement("option");
+                opt.value = f; opt.textContent = f;
+                select.appendChild(opt);
+            });
+            wrap.style.display = "block";
+        };
+
+        window.selectSite = function (site, el) {
+            selectedSite = site;
+            ["site-godomey", "site-akpakpa"].forEach(id => {
+                document.getElementById(id).classList.remove("selected");
+            });
+            el.classList.add("selected");
+            document.getElementById("site-error").style.display = "none";
+        };
+
+        // â”€â”€ Navigation Ã©tapes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        window.goToStep2 = function () {
+            let valid = true;
+            if (!selectedType) { document.getElementById("type-error").style.display = "block"; valid = false; }
+            const formSel = document.getElementById("formation-select");
+            if (!formSel.value) {
+                document.getElementById("formation-error").style.display = "block";
+                document.getElementById("formation-select").classList.add("error");
+                valid = false;
+            }
+            if (!selectedSite) { document.getElementById("site-error").style.display = "block"; valid = false; }
+            if (!valid) return;
+
+            document.getElementById("step1").classList.remove("active");
+            document.getElementById("step2").classList.add("active", "slide-in");
+
+            document.getElementById("s1-circle").classList.remove("active");
+            document.getElementById("s1-circle").classList.add("done");
+            document.getElementById("s1-circle").innerHTML = '<i class="fas fa-check text-xs"></i>';
+            document.getElementById("line-1").classList.add("done");
+            document.getElementById("s2-circle").classList.add("active");
+            document.getElementById("s2-label").style.color = "#1555C8";
+            document.getElementById("progress-bar").style.width = "66%";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        window.goToStep1 = function () {
+            document.getElementById("step2").classList.remove("active");
+            document.getElementById("step1").classList.add("active", "slide-in");
+            document.getElementById("s2-circle").classList.remove("active");
+            document.getElementById("s1-circle").classList.remove("done");
+            document.getElementById("s1-circle").innerHTML = "1";
+            document.getElementById("s1-circle").classList.add("active");
+            document.getElementById("line-1").classList.remove("done");
+            document.getElementById("s2-label").style.color = "#6b7280";
+            document.getElementById("progress-bar").style.width = "33%";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        // â”€â”€ Soumission Firebase â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        window.submitForm = async function () {
+            // Validation step 2
+            let valid = true;
+            const nom = document.getElementById("nom").value.trim();
+            const prenom = document.getElementById("prenom").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const tel = document.getElementById("tel").value.trim();
+
+            if (!nom) { showErr("nom", "nom-error"); valid = false; }
+            if (!prenom) { showErr("prenom", "prenom-error"); valid = false; }
+            if (!email || !email.includes("@")) { showErr("email", "email-error"); valid = false; }
+            if (!tel) { showErr("tel", "tel-error"); valid = false; }
+            if (!valid) return;
+
+            // NumÃ©ro de dossier unique
+            const numDossier = "SAV-" + Math.random().toString(36).substr(2, 8).toUpperCase();
+
+            // DonnÃ©es Ã  sauvegarder
+            const civilite = document.querySelector('input[name="civilite"]:checked')?.value || "";
+            const data = {
+                // Formation
+                type_formation: selectedType,
+                formation: document.getElementById("formation-select").value,
+                site: selectedSite,
+                niveau: document.getElementById("niveau").value,
+                situation: document.getElementById("situation").value,
+                // IdentitÃ©
+                civilite,
+                nom,
+                prenom,
+                date_naissance: document.getElementById("ddn").value,
+                lieu_naissance: document.getElementById("lieu-naissance").value,
+                email,
+                tel,
+                tel_urgence: document.getElementById("tel-urgence").value,
+                nationalite: document.getElementById("nationalite").value,
+                adresse: document.getElementById("adresse").value,
+                comment_connu: document.getElementById("comment-connu").value,
+                motivation: document.getElementById("motivation").value,
+                message_libre: document.getElementById("message-libre").value,
+                // Meta
+                numeroDossier: numDossier,
+                status: "en_attente",   // en_attente | confirme | refuse
+                lu: false,
+                createdAt: serverTimestamp()
+            };
+
+            // DÃ©sactiver le bouton
+            const btn = document.getElementById("submit-btn");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Envoi en cours...';
+
+            try {
+                // âœ… Sauvegarde dans Firestore
+                await addDoc(collection(db, "inscriptions"), data);
+
+                // Afficher la confirmation
+                document.getElementById("step2").classList.remove("active");
+                document.getElementById("step-success").classList.add("show");
+                document.getElementById("num-dossier").textContent = numDossier;
+
+                // Mettre Ã  jour le stepper
+                document.getElementById("s2-circle").classList.remove("active");
+                document.getElementById("s2-circle").classList.add("done");
+                document.getElementById("s2-circle").innerHTML = '<i class="fas fa-check text-xs"></i>';
+                document.getElementById("line-2").classList.add("done");
+                document.getElementById("s3-circle").classList.add("done");
+                document.getElementById("s3-label").style.color = "#1555C8";
+                document.getElementById("progress-bar").style.width = "100%";
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch (err) {
+                console.error("Erreur Firestore:", err);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Envoyer ma demande';
+                alert("Une erreur est survenue. Veuillez rÃ©essayer ou nous contacter directement.");
+            }
+        };
+
+        function showErr(fieldId, errId) {
+            document.getElementById(fieldId).classList.add("error");
+            const errEl = document.getElementById(errId);
+            if (errEl) errEl.style.display = "block";
+        }
+
+        // Auto-clear errors on input
+        ["nom", "prenom", "email", "tel"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener("input", () => {
+                el.classList.remove("error");
+                const errEl = document.getElementById(id + "-error");
+                if (errEl) errEl.style.display = "none";
+            });
+        });
+    </script>
+    <script src="../Assets/js/site.js" defer></script>
+
+</body>
+
+</html>
+
+

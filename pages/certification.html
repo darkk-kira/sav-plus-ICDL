@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nos Certifications ICDL | SAVOIR PLUS SCHOOL — Cotonou, Bénin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../Assets/css/site.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#111827', dark: '#0b1220', light: '#374151' },
+                        accent: { DEFAULT: '#e11d48', dark: '#be123c', light: '#fb7185' },
+                        neutral: { dark: '#0f172a', mid: '#1f2937', light: '#f8fafc', muted: '#64748b' },
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #1a1a1a;
+        }
+
+        /* ── Topbar ── */
+        .topbar {
+            background: #0A2D6E;
+        }
+
+        /* ── Navbar ── */
+        #navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(10, 45, 110, 0.10);
+            transition: box-shadow 0.3s;
+        }
+
+        #navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(10, 45, 110, 0.18);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 220px;
+            border-top: 3px solid #C0392B;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border-radius: 0 0 8px 8px;
+            z-index: 200;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 11px 20px;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f0f4ff;
+            color: #1555C8;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #2c2c2c;
+            padding: 6px 0;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #C0392B;
+            transition: width 0.25s;
+        }
+
+        .nav-link:hover {
+            color: #1555C8;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #1555C8;
+        }
+
+        /* ── Hero banner ── */
+        .hero-banner {
+            background: linear-gradient(110deg, rgba(10, 45, 110, 0.93) 0%, rgba(21, 85, 200, 0.82) 60%, rgba(10, 45, 110, 0.70) 100%),
+                url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1600&q=80') center/cover no-repeat;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ── Section divider ── */
+        .s-divider {
+            width: 52px;
+            height: 3px;
+            background: #C0392B;
+        }
+
+        .s-divider.mx {
+            margin: 12px auto 0;
+        }
+
+        .s-divider.left {
+            margin: 12px 0 0;
+        }
+
+        /* ── Cert cards ── */
+        .cert-main-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .cert-main-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(21, 85, 200, 0.13);
+        }
+
+        .cert-icon-wrap {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .cert-icon-wrap.bur {
+            background: #EBF3FF;
+            color: #1555C8;
+        }
+
+        .cert-icon-wrap.des {
+            background: #FFF3E8;
+            color: #D97706;
+        }
+
+        .cert-icon-wrap.dig {
+            background: #EDFAF3;
+            color: #059669;
+        }
+
+        /* ── Module pills ── */
+        .module-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f3f4f6;
+            border-radius: 100px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #374151;
+            margin: 3px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .module-pill:hover {
+            background: #EBF3FF;
+            color: #1555C8;
+        }
+
+        .module-pill i {
+            font-size: 10px;
+            color: #C0392B;
+        }
+
+        /* ── Process steps ── */
+        .process-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: calc(50% + 36px);
+            width: calc(100% - 72px);
+            height: 2px;
+            background: linear-gradient(90deg, #1555C8, #3B72E8);
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #1555C8;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 4px 16px rgba(21, 85, 200, 0.30);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Avantage cards ── */
+        .avantage-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            padding: 28px 24px;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .avantage-card:hover {
+            border-color: #1555C8;
+            transform: translateY(-3px);
+        }
+
+        .avantage-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        /* ── FAQ accordion ── */
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .faq-btn {
+            width: 100%;
+            text-align: left;
+            padding: 18px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 500;
+            font-size: 15px;
+            color: #1a1a1a;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .faq-btn:hover {
+            color: #1555C8;
+        }
+
+        .faq-answer {
+            display: none;
+            padding-bottom: 16px;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .faq-item.open .faq-btn {
+            color: #1555C8;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            color: #C0392B;
+        }
+
+        .faq-icon {
+            transition: transform 0.25s, color 0.25s;
+            color: #1555C8;
+            font-size: 18px;
+        }
+
+        /* ── Reveal ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* ── WhatsApp ── */
+        .wa-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            z-index: 999;
+            background: #25D366;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+        }
+
+        .wa-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: block;
+        }
+    </style>
+    <link rel="stylesheet" href="../Assets/css/premium-ui.css" />
+</head>
+
+<body class="bg-white">
+
+    <!-- ════════════════════════════════
+     TOPBAR
+════════════════════════════════ -->
+    <div class="topbar text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-5">
+                <a href="tel:+22969416666" class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-phone-alt text-accent"></i> (+229) 69 41 66 66
+                </a>
+                <a href="mailto:school@savplus.net"
+                    class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-envelope text-accent"></i> school@savplus.net
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hover:text-accent transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-accent transition-colors"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════
+     NAVBAR
+════════════════════════════════ -->
+    <nav id="navbar">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+            <a href="../index.html" class="flex items-center gap-3 shrink-0">
+                <img src="../Assets/logo2.jpeg" alt="SAV+"
+                    class="h-10 w-10 rounded-lg object-contain border border-gray-100 bg-white" />
+                <div class="hidden sm:flex items-center gap-3">
+                    <div>
+                        <p class="font-bold text-sm leading-tight" style="color:#111827;">SAVOIR PLUS</p>
+                        <p class="text-gray-400 text-xs">SCHOOL</p>
+                    </div>
+                    <div class="h-8 w-px bg-gray-200"></div>
+                    <img src="../Assets/logo1.png" alt="ICDL" class="h-7 object-contain" />
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-7">
+                <a href="../index.html" class="nav-link">Accueil</a>
+                <a href="about.html" class="nav-link">À propos</a>
+                <div class="dropdown relative">
+                    <button class="nav-link flex items-center gap-1">
+                        Nos formations <i class="fas fa-chevron-down text-xs mt-0.5"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="formation-courte.html"><i class="fas fa-bolt text-accent mr-2"></i>Formations
+                            Express</a>
+                        <a href="formation-longue.html"><i
+                                class="fas fa-graduation-cap text-primary mr-2"></i>Formations Longues</a>
+                    </div>
+                </div>
+                <a href="certification.html" class="nav-link active">Nos certifications</a>
+                <a href="inscription.html" class="nav-link">Inscription</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="http://application.savplus.net/" target="_blank"
+                    class="hidden sm:inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </a>
+                <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100" onclick="toggleMenu()" data-mobile-menu-toggle>
+                    <i class="fas fa-bars text-primary-dark text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden border-t border-gray-100 bg-white px-4 pb-4">
+            <a href="../index.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Accueil</a>
+            <a href="about.html" class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">À
+                propos</a>
+            <a href="formation-courte.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Formations
+                Express</a>
+            <a href="formation-longue.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Formations
+                Longues</a>
+            <a href="certification.html"
+                class="block py-3 text-sm font-medium text-primary border-b border-gray-100">Nos certifications</a>
+            <a href="inscription.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Inscription</a>
+            <a href="contact.html" class="block py-3 text-sm font-medium hover:text-primary">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ════════════════════════════════
+     HERO BANNER
+════════════════════════════════ -->
+    <section class="hero-banner relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-8 right-20 w-64 h-64 rounded-full bg-white opacity-5 blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-accent opacity-10 blur-3xl"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 py-16 relative z-10">
+            <!-- Breadcrumb -->
+            <div class="flex items-center gap-2 text-white/50 text-xs mb-6">
+                <a href="../index.html" class="hover:text-white transition-colors">Accueil</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white/80">Nos Certifications</span>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 bg-white/12 border border-white/25 rounded-full px-4 py-1.5 mb-5">
+                        <i class="fas fa-certificate text-yellow-400 text-xs"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider uppercase">ICDL — Reconnu dans 150+
+                            pays</span>
+                    </div>
+                    <h1 class="font-display text-4xl md:text-5xl text-white leading-tight mb-4">
+                        Nos <span class="text-accent">Certifications</span>
+                    </h1>
+                    <p class="text-white/75 text-lg max-w-xl leading-relaxed">
+                        Faites la différence avec vos certifications ICDL. Un diplôme international reconnu pour
+                        valoriser vos compétences numériques.
+                    </p>
+                </div>
+                <!-- ICDL badge visuel -->
+                <div class="flex items-center gap-4 bg-white/10 border border-white/20 rounded-2xl p-5 shrink-0">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow">
+                        <i class="fas fa-award text-primary text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-white font-bold text-sm">ICDL Accredited</p>
+                        <p class="text-white/60 text-xs">Test Centre certifié</p>
+                        <p class="text-yellow-400 text-xs font-semibold mt-1">
+                            <i class="fas fa-star text-xs"></i>
+                            <i class="fas fa-star text-xs"></i>
+                            <i class="fas fa-star text-xs"></i>
+                            Centre officiel
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     INTRO ICDL
+════════════════════════════════ -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+                <div class="reveal">
+                    <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Qu'est-ce que l'ICDL ?
+                    </p>
+                    <h2 class="font-display text-3xl text-neutral-dark mb-1">La certification numérique<br />de
+                        référence mondiale</h2>
+                    <div class="s-divider left mb-6"></div>
+                    <p class="text-neutral-muted leading-relaxed mb-4 text-sm">
+                        L'<strong class="text-neutral-dark">ICDL (International Computer Driving Licence)</strong>,
+                        anciennement PCIE, est le programme
+                        de certification informatique le plus reconnu au monde, présent dans plus de
+                        <strong class="text-neutral-dark">150 pays</strong> et validé par plus de 14 millions de
+                        candidats.
+                    </p>
+                    <p class="text-neutral-muted leading-relaxed mb-6 text-sm">
+                        Chez <strong class="text-neutral-dark">Savoir Plus School</strong>, centre agréé ICDL à Cotonou,
+                        nous vous préparons rigoureusement
+                        à ces examens : cours théoriques, tests blancs, puis examen final officiel de <strong
+                            class="text-neutral-dark">45 minutes</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex items-center gap-2 bg-blue-50 rounded-lg px-4 py-2.5">
+                            <i class="fas fa-globe text-primary text-sm"></i>
+                            <span class="text-primary text-sm font-medium">150+ pays</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-red-50 rounded-lg px-4 py-2.5">
+                            <i class="fas fa-users text-accent text-sm"></i>
+                            <span class="text-accent text-sm font-medium">14M+ certifiés</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 rounded-lg px-4 py-2.5">
+                            <i class="fas fa-clock text-green-600 text-sm"></i>
+                            <span class="text-green-700 text-sm font-medium">Examen 45 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chiffres clés -->
+                <div class="grid grid-cols-2 gap-4 reveal reveal-delay-1">
+                    <div class="bg-primary rounded-2xl p-6 text-white">
+                        <i class="fas fa-laptop text-white/50 text-3xl mb-4"></i>
+                        <p class="font-display text-4xl font-bold">3</p>
+                        <p class="text-white/70 text-sm mt-1">Domaines de certification</p>
+                    </div>
+                    <div class="bg-neutral-dark rounded-2xl p-6 text-white">
+                        <i class="fas fa-medal text-white/50 text-3xl mb-4"></i>
+                        <p class="font-display text-4xl font-bold">100%</p>
+                        <p class="text-white/70 text-sm mt-1">Taux de réussite visé</p>
+                    </div>
+                    <div class="bg-accent rounded-2xl p-6 text-white">
+                        <i class="fas fa-chalkboard-teacher text-white/50 text-3xl mb-4"></i>
+                        <p class="font-display text-4xl font-bold">5h</p>
+                        <p class="text-white/70 text-sm mt-1">De cours par certification</p>
+                    </div>
+                    <div class="bg-primary-dark rounded-2xl p-6 text-white">
+                        <i class="fas fa-certificate text-white/50 text-3xl mb-4"></i>
+                        <p class="font-display text-4xl font-bold">2</p>
+                        <p class="text-white/70 text-sm mt-1">Sites : Godomey & Akpakpa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     3 GRANDES CERTIFICATIONS
+════════════════════════════════ -->
+    <section class="py-20 bg-neutral-light">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Nos domaines</p>
+                <h2 class="font-display text-3xl md:text-4xl text-neutral-dark">Choisissez votre certification</h2>
+                <div class="s-divider mx mb-4"></div>
+                <p class="text-neutral-muted text-sm max-w-lg mx-auto leading-relaxed">
+                    Trois pôles de compétences couvrant les besoins essentiels du marché du travail numérique en Afrique
+                    et dans le monde.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- ── Bureautique ── -->
+                <div class="cert-main-card reveal reveal-delay-1">
+                    <!-- En-tête colorée -->
+                    <div class="bg-gradient-to-br from-primary to-primary-light p-8 relative overflow-hidden">
+                        <div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-white/10"></div>
+                        <div class="cert-icon-wrap bur" style="background:rgba(255,255,255,0.18);color:#fff;">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="font-display text-2xl text-white mb-1">Bureautique</h3>
+                        <p class="text-white/70 text-xs font-semibold tracking-wider uppercase">ICDL / ECDL Standard</p>
+                    </div>
+
+                    <!-- Corps -->
+                    <div class="p-7">
+                        <p class="text-neutral-muted text-sm leading-relaxed mb-5">
+                            Maîtrisez les outils bureautiques incontournables du monde professionnel.
+                            Word, Excel, PowerPoint et bien plus — certifiés au standard international.
+                        </p>
+
+                        <!-- Modules -->
+                        <p class="text-xs font-semibold text-neutral-dark uppercase tracking-wider mb-3">Modules
+                            couverts</p>
+                        <div class="mb-6">
+                            <span class="module-pill"><i class="fas fa-circle"></i> Traitement de texte (Word)</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Tableur (Excel)</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Présentation (PowerPoint)</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Messagerie (Outlook)</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Navigateur Web</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Bases informatiques</span>
+                        </div>
+
+                        <!-- Infos -->
+                        <div class="space-y-2 text-sm border-t border-gray-100 pt-5 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-clock text-primary text-xs"></i>Durée cours</span>
+                                <span class="font-semibold text-neutral-dark">5 heures</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-pen text-primary text-xs"></i>Examen</span>
+                                <span class="font-semibold text-neutral-dark">45 minutes</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-map-marker-alt text-accent text-xs"></i>Sites</span>
+                                <span class="font-semibold text-neutral-dark">Godomey & Akpakpa</span>
+                            </div>
+                        </div>
+
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-primary hover:bg-primary-dark text-white py-3 rounded-xl font-semibold text-sm transition-all">
+                            <i class="fas fa-arrow-right mr-2"></i>S'inscrire à cette certification
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ── Design ── -->
+                <div class="cert-main-card reveal reveal-delay-2">
+                    <div class="bg-gradient-to-br from-amber-500 to-orange-500 p-8 relative overflow-hidden">
+                        <div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-white/10"></div>
+                        <div class="cert-icon-wrap des" style="background:rgba(255,255,255,0.18);color:#fff;">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="font-display text-2xl text-white mb-1">Design</h3>
+                        <p class="text-white/70 text-xs font-semibold tracking-wider uppercase">ICDL Image & Créativité
+                        </p>
+                    </div>
+
+                    <div class="p-7">
+                        <p class="text-neutral-muted text-sm leading-relaxed mb-5">
+                            Dominez les outils de création graphique professionnels. Photoshop, Illustrator, InDesign —
+                            devenez un créatif certifié reconnu internationalement.
+                        </p>
+
+                        <p class="text-xs font-semibold text-neutral-dark uppercase tracking-wider mb-3">Modules
+                            couverts</p>
+                        <div class="mb-6">
+                            <span class="module-pill"><i class="fas fa-circle"></i> Photoshop (retouche photo)</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Illustrator (vectoriel)</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> InDesign (mise en page)</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Canva Pro</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Notions de couleur</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Typographie</span>
+                        </div>
+
+                        <div class="space-y-2 text-sm border-t border-gray-100 pt-5 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-clock text-amber-500 text-xs"></i>Durée cours</span>
+                                <span class="font-semibold text-neutral-dark">5 heures</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-pen text-amber-500 text-xs"></i>Examen</span>
+                                <span class="font-semibold text-neutral-dark">45 minutes</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-map-marker-alt text-accent text-xs"></i>Sites</span>
+                                <span class="font-semibold text-neutral-dark">Godomey & Akpakpa</span>
+                            </div>
+                        </div>
+
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-xl font-semibold text-sm transition-all">
+                            <i class="fas fa-arrow-right mr-2"></i>S'inscrire à cette certification
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ── Digital & Web ── -->
+                <div class="cert-main-card reveal reveal-delay-3">
+                    <div class="bg-gradient-to-br from-emerald-600 to-teal-500 p-8 relative overflow-hidden">
+                        <div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-white/10"></div>
+                        <div class="cert-icon-wrap dig" style="background:rgba(255,255,255,0.18);color:#fff;">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="font-display text-2xl text-white mb-1">Digital &amp; Web</h3>
+                        <p class="text-white/70 text-xs font-semibold tracking-wider uppercase">ICDL Digital Marketing
+                        </p>
+                    </div>
+
+                    <div class="p-7">
+                        <p class="text-neutral-muted text-sm leading-relaxed mb-5">
+                            Marketing digital, réseaux sociaux, création de sites web — maîtrisez l'espace numérique
+                            et obtenez une certification reconnue dans toute l'Afrique et l'Europe.
+                        </p>
+
+                        <p class="text-xs font-semibold text-neutral-dark uppercase tracking-wider mb-3">Modules
+                            couverts</p>
+                        <div class="mb-6">
+                            <span class="module-pill"><i class="fas fa-circle"></i> Marketing digital</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Réseaux sociaux</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Création de sites web</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> SEO & référencement</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> E-commerce</span>
+                            <span class="module-pill"><i class="fas fa-circle"></i> Sécurité en ligne</span>
+                        </div>
+
+                        <div class="space-y-2 text-sm border-t border-gray-100 pt-5 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-clock text-emerald-600 text-xs"></i>Durée cours</span>
+                                <span class="font-semibold text-neutral-dark">5 heures</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-pen text-emerald-600 text-xs"></i>Examen</span>
+                                <span class="font-semibold text-neutral-dark">45 minutes</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-muted flex items-center gap-2"><i
+                                        class="fas fa-map-marker-alt text-accent text-xs"></i>Sites</span>
+                                <span class="font-semibold text-neutral-dark">Godomey & Akpakpa</span>
+                            </div>
+                        </div>
+
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm transition-all">
+                            <i class="fas fa-arrow-right mr-2"></i>S'inscrire à cette certification
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Lien ICDL -->
+            <div class="text-center mt-10 reveal">
+                <a href="https://www.certification.savplus.net/" target="_blank"
+                    class="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-7 py-3 rounded-xl text-sm font-semibold transition-all">
+                    <i class="fas fa-external-link-alt text-xs"></i> En savoir plus sur ICDL
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     PROCESSUS DE CERTIFICATION
+════════════════════════════════ -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Comment ça marche</p>
+                <h2 class="font-display text-3xl md:text-4xl text-neutral-dark">Processus de certification</h2>
+                <div class="s-divider mx mb-4"></div>
+                <p class="text-neutral-muted text-sm max-w-md mx-auto leading-relaxed">
+                    De l'inscription à l'obtention de votre certificat ICDL, voici les 4 étapes clés.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 md:gap-0 reveal">
+                <!-- Étape 1 -->
+                <div class="process-step">
+                    <div class="step-num mb-5">1</div>
+                    <div class="px-4 mt-4">
+                        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-user-plus text-primary text-lg"></i>
+                        </div>
+                        <h4 class="font-display text-base font-semibold text-neutral-dark mb-2">Inscription</h4>
+                        <p class="text-neutral-muted text-xs leading-relaxed">
+                            Choisissez votre domaine et inscrivez-vous en ligne ou directement dans l'un de nos centres.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="process-step">
+                    <div class="step-num mb-5">2</div>
+                    <div class="px-4 mt-4">
+                        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-chalkboard-teacher text-primary text-lg"></i>
+                        </div>
+                        <h4 class="font-display text-base font-semibold text-neutral-dark mb-2">Formation</h4>
+                        <p class="text-neutral-muted text-xs leading-relaxed">
+                            5 heures de cours théoriques et pratiques animés par nos formateurs certifiés ICDL.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="process-step">
+                    <div class="step-num mb-5">3</div>
+                    <div class="px-4 mt-4">
+                        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-tasks text-primary text-lg"></i>
+                        </div>
+                        <h4 class="font-display text-base font-semibold text-neutral-dark mb-2">Tests blancs</h4>
+                        <p class="text-neutral-muted text-xs leading-relaxed">
+                            Des examens blancs corrigés pour valider vos acquis avant le passage à l'examen officiel.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Étape 4 -->
+                <div class="process-step">
+                    <div class="step-num mb-5" style="background:#C0392B;">4</div>
+                    <div class="px-4 mt-4">
+                        <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-award text-accent text-lg"></i>
+                        </div>
+                        <h4 class="font-display text-base font-semibold text-neutral-dark mb-2">Certification</h4>
+                        <p class="text-neutral-muted text-xs leading-relaxed">
+                            Passez l'examen officiel ICDL de 45 minutes. Obtenez votre certificat reconnu mondialement !
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     POURQUOI CERTIFIER ?
+════════════════════════════════ -->
+    <section class="py-20 bg-neutral-dark">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Les bénéfices</p>
+                <h2 class="font-display text-3xl md:text-4xl text-white">Pourquoi se certifier ICDL ?</h2>
+                <div class="s-divider mx mb-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="avantage-card reveal reveal-delay-1"
+                    style="background:#1e1e1e;border-color:rgba(255,255,255,0.08);">
+                    <div class="avantage-icon" style="background:rgba(21,85,200,0.2);">
+                        <i class="fas fa-globe text-primary-light text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-lg text-white mb-2">Reconnaissance mondiale</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Votre certification est reconnue dans 150+ pays par les entreprises, les universités et les
+                        gouvernements.
+                    </p>
+                </div>
+
+                <div class="avantage-card reveal reveal-delay-2"
+                    style="background:#1e1e1e;border-color:rgba(255,255,255,0.08);">
+                    <div class="avantage-icon" style="background:rgba(192,57,43,0.2);">
+                        <i class="fas fa-briefcase text-accent-light text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-lg text-white mb-2">Atout employabilité</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Démarquez-vous sur le marché du travail béninois et international avec une preuve officielle de
+                        vos compétences.
+                    </p>
+                </div>
+
+                <div class="avantage-card reveal reveal-delay-3"
+                    style="background:#1e1e1e;border-color:rgba(255,255,255,0.08);">
+                    <div class="avantage-icon" style="background:rgba(5,150,105,0.2);">
+                        <i class="fas fa-check-double text-emerald-400 text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-lg text-white mb-2">Compétences validées</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Un examen rigoureux de 45 minutes valide objectivement votre niveau de maîtrise des outils
+                        numériques.
+                    </p>
+                </div>
+
+                <div class="avantage-card reveal reveal-delay-1"
+                    style="background:#1e1e1e;border-color:rgba(255,255,255,0.08);">
+                    <div class="avantage-icon" style="background:rgba(217,119,6,0.2);">
+                        <i class="fas fa-university text-amber-400 text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-lg text-white mb-2">Accès aux études</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Certaines universités africaines et européennes exigent ou valorisent la certification ICDL dans
+                        leurs admissions.
+                    </p>
+                </div>
+
+                <div class="avantage-card reveal reveal-delay-2"
+                    style="background:#1e1e1e;border-color:rgba(255,255,255,0.08);">
+                    <div class="avantage-icon" style="background:rgba(21,85,200,0.2);">
+                        <i class="fas fa-rocket text-primary-light text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-lg text-white mb-2">Progression rapide</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Seulement 5h de cours ciblés + tests blancs. Obtenez votre certificat en quelques semaines.
+                    </p>
+                </div>
+
+                <div class="avantage-card reveal reveal-delay-3"
+                    style="background:#1e1e1e;border-color:rgba(255,255,255,0.08);">
+                    <div class="avantage-icon" style="background:rgba(192,57,43,0.2);">
+                        <i class="fas fa-shield-alt text-accent-light text-xl"></i>
+                    </div>
+                    <h4 class="font-display text-lg text-white mb-2">Centre officiel agréé</h4>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Savoir Plus School est un Test Centre ICDL certifié. Vos examens sont officiels et vos résultats
+                        valides dans le monde entier.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     FAQ
+════════════════════════════════ -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-12 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Questions fréquentes</p>
+                <h2 class="font-display text-3xl text-neutral-dark">FAQ Certifications</h2>
+                <div class="s-divider mx mt-3"></div>
+            </div>
+
+            <div class="space-y-0 reveal">
+
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        Quelle est la durée de validité de la certification ICDL ?
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        La certification ICDL est valable à vie. Une fois obtenue, elle reste sur votre profil officiel
+                        ICDL
+                        et peut être vérifiée par les employeurs via le registre international ICDL.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        Peut-on passer plusieurs certifications en même temps ?
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Oui, vous pouvez vous inscrire à plusieurs modules en même temps. Chaque module fait l'objet
+                        d'un
+                        examen distinct de 45 minutes. Nos formateurs vous conseilleront sur le planning optimal.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        Que se passe-t-il si je rate l'examen ?
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        En cas d'échec, vous pouvez repasser l'examen après une période de révision. Nos formateurs
+                        analyseront
+                        vos résultats et vous proposeront des sessions de rattrapage ciblées sur vos points faibles.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        Quels sont les prérequis pour s'inscrire ?
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Il n'y a pas de prérequis académiques stricts. Une connaissance de base de l'utilisation d'un
+                        ordinateur
+                        est recommandée. Nous accueillons des débutants comme des utilisateurs intermédiaires.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        Les examens se passent-ils sur ordinateur ou sur papier ?
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Les examens ICDL se passent entièrement sur ordinateur dans notre salle de test certifiée.
+                        Les résultats sont disponibles immédiatement à la fin de l'épreuve.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        La certification est-elle reconnue par les employeurs au Bénin ?
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Absolument. De plus en plus d'entreprises béninoises, d'institutions publiques et d'ONG
+                        exigent ou valorisent la certification ICDL lors des recrutements. Elle constitue un avantage
+                        compétitif majeur sur le marché de l'emploi local et international.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     CTA FINAL
+════════════════════════════════ -->
+    <section class="py-20 bg-neutral-light">
+        <div class="max-w-3xl mx-auto px-4 text-center reveal">
+            <div class="bg-gradient-to-br from-primary-dark to-primary rounded-2xl p-12 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/5"></div>
+                <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-white/5"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-award text-white text-2xl"></i>
+                    </div>
+                    <h2 class="font-display text-3xl text-white mb-4">Prêt à obtenir votre certification ICDL ?</h2>
+                    <p class="text-white/70 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
+                        Rejoignez des centaines de professionnels certifiés formés par Savoir Plus School à Cotonou.
+                        Inscrivez-vous dès maintenant et faites la différence.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="inscription.html"
+                            class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white px-8 py-3.5 rounded-xl font-semibold text-sm transition-all shadow-lg">
+                            <i class="fas fa-user-plus"></i> S'inscrire maintenant
+                        </a>
+                        <a href="contact.html"
+                            class="inline-flex items-center gap-2 bg-white/15 border border-white/30 hover:bg-white/25 text-white px-8 py-3.5 rounded-xl font-semibold text-sm transition-all">
+                            <i class="fas fa-phone"></i> Nous contacter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+    <footer class="pt-16 pb-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xs">SAV+</span>
+                        </div>
+                        <span class="text-white font-bold">SAVOIR PLUS SCHOOL</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-4">
+                        Centre de formation certifié ICDL à Cotonou, Bénin.
+                    </p>
+                    <div class="space-y-2 text-sm text-white/60">
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 text-accent shrink-0"></i>(+229)
+                            20 21 37 59</p>
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 text-accent shrink-0"></i>(+229)
+                            69 41 66 66</p>
+                        <p class="flex items-start gap-2"><i
+                                class="fas fa-envelope mt-0.5 text-accent shrink-0"></i>school@savplus.net</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Liens utiles</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="../index.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Accueil</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>À propos</a></li>
+                        <li><a href="formation-courte.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Formations Express</a></li>
+                        <li><a href="formation-longue.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Formations Longues</a></li>
+                        <li><a href="inscription.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Inscription</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Nos Certifications</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. en Bureautique</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. en Design</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. Digital &amp; Web</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Newsletter</h4>
+                    <p class="text-white/50 text-sm mb-4">Recevez nos actualités et dates de rentrée.</p>
+                    <form class="flex gap-2" onsubmit="return false;">
+                        <input type="email" placeholder="votre@email.com"
+                            class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-white text-sm placeholder-white/40 focus:outline-none focus:border-primary-light" />
+                        <button
+                            class="bg-accent hover:bg-accent-dark text-white px-3 py-2.5 rounded-lg text-sm transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-8 gap-3">
+                <p class="text-white/40 text-xs">© Copyright 2024 — Tous Droits Réservés — SAVOIR PLUS SCHOOL</p>
+                <div class="flex items-center gap-3">
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center transition-colors"><i
+                            class="fab fa-facebook-f text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center transition-colors"><i
+                            class="fab fa-linkedin-in text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center transition-colors"><i
+                            class="fab fa-whatsapp text-xs"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/22969416666" target="_blank" class="wa-btn">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- ════════════════════════════════
+     SCRIPTS
+════════════════════════════════ -->
+    <script>
+        // Navbar scroll
+        window.addEventListener("scroll", () => {
+            document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 30);
+        });
+
+        // Mobile menu
+        function toggleMenu() {
+            document.getElementById("mobile-menu").classList.toggle("open");
+        }
+
+        // FAQ accordion
+        function toggleFaq(btn) {
+            const item = btn.closest(".faq-item");
+            const isOpen = item.classList.contains("open");
+            // Ferme tous
+            document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+            if (!isOpen) item.classList.add("open");
+        }
+
+        // Reveal on scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(el => {
+                if (el.isIntersecting) { el.target.classList.add("visible"); observer.unobserve(el.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    </script>
+    <script src="../Assets/js/site.js" defer></script>
+
+</body>
+
+</html>

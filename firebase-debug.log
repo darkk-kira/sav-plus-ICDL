@@ -1,0 +1,101 @@
+[debug] [2026-04-29T13:27:44.687Z] ----------------------------------------------------------------------
+[debug] [2026-04-29T13:27:44.700Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\USER PC\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js login:list
+[debug] [2026-04-29T13:27:44.701Z] CLI Version:   15.15.0
+[debug] [2026-04-29T13:27:44.702Z] Platform:      win32
+[debug] [2026-04-29T13:27:44.702Z] Node Version:  v24.13.1
+[debug] [2026-04-29T13:27:44.703Z] Time:          Wed Apr 29 2026 15:27:44 GMT+0200 (heure d’été d’Europe centrale)
+[debug] [2026-04-29T13:27:44.703Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-29T13:27:44.711Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[info] Logged in as rihamboukari7@gmail.com
+[debug] [2026-04-29T13:28:02.814Z] ----------------------------------------------------------------------
+[debug] [2026-04-29T13:28:02.821Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\USER PC\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js use
+[debug] [2026-04-29T13:28:02.822Z] CLI Version:   15.15.0
+[debug] [2026-04-29T13:28:02.822Z] Platform:      win32
+[debug] [2026-04-29T13:28:02.823Z] Node Version:  v24.13.1
+[debug] [2026-04-29T13:28:02.823Z] Time:          Wed Apr 29 2026 15:28:02 GMT+0200 (heure d’été d’Europe centrale)
+[debug] [2026-04-29T13:28:02.824Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-29T13:28:02.830Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-04-29T13:28:03.297Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-29T13:28:03.326Z] > authorizing via signed-in user (rihamboukari7@gmail.com)
+[info] sav-icdl
+[debug] [2026-04-29T13:28:28.291Z] ----------------------------------------------------------------------
+[debug] [2026-04-29T13:28:28.298Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\USER PC\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore
+[debug] [2026-04-29T13:28:28.299Z] CLI Version:   15.15.0
+[debug] [2026-04-29T13:28:28.299Z] Platform:      win32
+[debug] [2026-04-29T13:28:28.299Z] Node Version:  v24.13.1
+[debug] [2026-04-29T13:28:28.300Z] Time:          Wed Apr 29 2026 15:28:28 GMT+0200 (heure d’été d’Europe centrale)
+[debug] [2026-04-29T13:28:28.300Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-29T13:28:28.305Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-04-29T13:29:40.579Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-29T13:29:40.581Z] > authorizing via signed-in user (rihamboukari7@gmail.com)
+[debug] [2026-04-29T13:29:40.584Z] [iam] checking project sav-icdl for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-04-29T13:29:40.588Z] Checked if tokens are valid: false, expires at: 1776814823201
+[debug] [2026-04-29T13:29:40.588Z] Checked if tokens are valid: false, expires at: 1776814823201
+[debug] [2026-04-29T13:29:40.589Z] > refreshing access token with scopes: []
+[debug] [2026-04-29T13:29:40.633Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-29T13:29:40.633Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-29T13:29:41.429Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-04-29T13:29:41.431Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2026-04-29T13:29:41.554Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-04-29T13:29:41.555Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-29T13:29:41.705Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/sav-icdl:testIamPermissions [none]
+[debug] [2026-04-29T13:29:41.705Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/sav-icdl:testIamPermissions  x-goog-user-project=sav-icdl
+[debug] [2026-04-29T13:29:41.706Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/sav-icdl:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-04-29T13:29:42.694Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/sav-icdl:testIamPermissions 403
+[debug] [2026-04-29T13:29:42.695Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/sav-icdl:testIamPermissions {"error":{"code":403,"message":"Caller does not have required permission to use project sav-icdl. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=sav-icdl and then retry. Propagation of the new permission may take a few minutes.","status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"USER_PROJECT_DENIED","domain":"googleapis.com","metadata":{"service":"cloudresourcemanager.googleapis.com","consoleUrl":"https://console.developers.google.com/iam-admin/iam?project=sav-icdl","containerInfo":"sav-icdl","consumer":"projects/sav-icdl"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Caller does not have required permission to use project sav-icdl. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=sav-icdl and then retry. Propagation of the new permission may take a few minutes."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developer console IAM admin","url":"https://console.developers.google.com/iam-admin/iam?project=sav-icdl"}]}]}}
+[debug] [2026-04-29T13:29:42.702Z] [iam] error while checking permissions, command may fail: Request to https://cloudresourcemanager.googleapis.com/v1/projects/sav-icdl:testIamPermissions had HTTP Error: 403, Caller does not have required permission to use project sav-icdl. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=sav-icdl and then retry. Propagation of the new permission may take a few minutes.
+[info] 
+[info] === Deploying to 'sav-icdl'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-04-29T13:29:42.718Z] Checked if tokens are valid: true, expires at: 1777472980555
+[debug] [2026-04-29T13:29:42.718Z] Checked if tokens are valid: true, expires at: 1777472980555
+[debug] [2026-04-29T13:29:42.719Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/sav-icdl/services/firestore.googleapis.com [none]
+[debug] [2026-04-29T13:29:42.720Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/sav-icdl/services/firestore.googleapis.com  x-goog-user-project=sav-icdl
+[debug] [2026-04-29T13:29:44.096Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/sav-icdl/services/firestore.googleapis.com 403
+[debug] [2026-04-29T13:29:44.096Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/sav-icdl/services/firestore.googleapis.com [omitted]
+[error] 
+[error] Error: Request to https://serviceusage.googleapis.com/v1/projects/sav-icdl/services/firestore.googleapis.com had HTTP Error: 403, Caller does not have required permission to use project sav-icdl. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=sav-icdl and then retry. Propagation of the new permission may take a few minutes.
+[debug] [2026-04-29T13:29:44.665Z] Error Context: {
+  "body": {
+    "error": {
+      "code": 403,
+      "message": "Caller does not have required permission to use project sav-icdl. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=sav-icdl and then retry. Propagation of the new permission may take a few minutes.",
+      "status": "PERMISSION_DENIED",
+      "details": [
+        {
+          "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+          "reason": "USER_PROJECT_DENIED",
+          "domain": "googleapis.com",
+          "metadata": {
+            "consoleUrl": "https://console.developers.google.com/iam-admin/iam?project=sav-icdl",
+            "service": "serviceusage.googleapis.com",
+            "consumer": "projects/sav-icdl",
+            "containerInfo": "sav-icdl"
+          }
+        },
+        {
+          "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+          "locale": "en-US",
+          "message": "Caller does not have required permission to use project sav-icdl. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=sav-icdl and then retry. Propagation of the new permission may take a few minutes."
+        },
+        {
+          "@type": "type.googleapis.com/google.rpc.Help",
+          "links": [
+            {
+              "description": "Google developer console IAM admin",
+              "url": "https://console.developers.google.com/iam-admin/iam?project=sav-icdl"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response": {
+    "statusCode": 403
+  }
+}

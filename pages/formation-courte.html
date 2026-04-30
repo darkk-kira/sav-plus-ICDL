@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formations Express | SAVOIR PLUS SCHOOL — Cotonou, Bénin</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../Assets/css/site.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#111827', dark: '#0b1220', light: '#374151' },
+                        accent: { DEFAULT: '#e11d48', dark: '#be123c', light: '#fb7185' },
+                        neutral: { dark: '#0f172a', mid: '#1f2937', light: '#f8fafc', muted: '#64748b' },
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #1a1a1a;
+        }
+
+        .topbar {
+            background: #0A2D6E;
+        }
+
+        #navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(10, 45, 110, 0.10);
+            transition: box-shadow 0.3s;
+        }
+
+        #navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(10, 45, 110, 0.18);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 220px;
+            border-top: 3px solid #C0392B;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border-radius: 0 0 8px 8px;
+            z-index: 200;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 11px 20px;
+            color: #1a1a1a;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f0f4ff;
+            color: #1555C8;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #2c2c2c;
+            padding: 6px 0;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #C0392B;
+            transition: width 0.25s;
+        }
+
+        .nav-link:hover {
+            color: #1555C8;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #1555C8;
+        }
+
+        /* Hero */
+        .hero-banner {
+            background: linear-gradient(110deg, rgba(10, 45, 110, 0.95) 0%, rgba(21, 85, 200, 0.85) 60%, rgba(192, 57, 43, 0.60) 100%),
+                url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1600&q=80') center/cover no-repeat;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+        }
+
+        .s-divider {
+            width: 52px;
+            height: 3px;
+            background: #C0392B;
+        }
+
+        .s-divider.mx {
+            margin: 12px auto 0;
+        }
+
+        .s-divider.left {
+            margin: 12px 0 0;
+        }
+
+        /* Filter tabs */
+        .filter-tab {
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1.5px solid #e5e7eb;
+            color: #6b7280;
+            background: #fff;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: #1555C8;
+            color: #fff;
+            border-color: #1555C8;
+        }
+
+        /* Formation cards */
+        .formation-card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .formation-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(21, 85, 200, 0.12);
+        }
+
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Stats bar */
+        .stat-item {
+            text-align: center;
+        }
+
+        /* Avantage cards */
+        .avantage-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            padding: 22px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .avantage-item:hover {
+            border-color: #1555C8;
+            transform: translateY(-3px);
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* WhatsApp */
+        .wa-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 24px;
+            z-index: 999;
+            background: #25D366;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+            transition: transform 0.2s;
+        }
+
+        .wa-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #mobile-menu {
+            display: none;
+        }
+
+        #mobile-menu.open {
+            display: block;
+        }
+
+        /* Hidden by filter */
+        .formation-card.hidden-card {
+            display: none;
+        }
+
+        /* Pulse badge */
+        @keyframes pulse-badge {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .pulse {
+            animation: pulse-badge 2s infinite;
+        }
+    </style>
+    <link rel="stylesheet" href="../Assets/css/premium-ui.css" />
+</head>
+
+<body class="bg-white">
+
+    <!-- TOPBAR -->
+    <div class="topbar text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-5">
+                <a href="tel:+22969416666" class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-phone-alt text-red-400"></i> (+229) 69 41 66 66
+                </a>
+                <a href="mailto:school@savplus.net"
+                    class="flex items-center gap-1.5 hover:text-red-300 transition-colors">
+                    <i class="fas fa-envelope text-red-400"></i> school@savplus.net
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hover:text-red-300 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-red-300 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+            <a href="../index.html" class="flex items-center gap-3 shrink-0">
+                <img src="../Assets/logo2.jpeg" alt="SAV+"
+                    class="h-10 w-10 rounded-lg object-contain border border-gray-100 bg-white" />
+                <div class="hidden sm:flex items-center gap-3">
+                    <div>
+                        <p class="font-bold text-sm leading-tight" style="color:#111827;">SAVOIR PLUS</p>
+                        <p class="text-gray-400 text-xs">SCHOOL</p>
+                    </div>
+                    <div class="h-8 w-px bg-gray-200"></div>
+                    <img src="../Assets/logo1.png" alt="ICDL" class="h-7 object-contain" />
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-7">
+                <a href="../index.html" class="nav-link">Accueil</a>
+                <a href="about.html" class="nav-link">À propos</a>
+                <div class="dropdown relative">
+                    <button class="nav-link flex items-center gap-1 active">
+                        Nos formations <i class="fas fa-chevron-down text-xs mt-0.5"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="formation-courte.html" class="font-semibold text-primary"><i
+                                class="fas fa-bolt text-accent mr-2"></i>Formations Express</a>
+                        <a href="formation-longue.html"><i
+                                class="fas fa-graduation-cap text-primary mr-2"></i>Formations Longues</a>
+                    </div>
+                </div>
+                <a href="certification.html" class="nav-link">Nos certifications</a>
+                <a href="inscription.html" class="nav-link">Inscription</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="http://application.savplus.net/" target="_blank"
+                    class="hidden sm:inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-dark transition-colors">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </a>
+                <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100" onclick="toggleMenu()" data-mobile-menu-toggle>
+                    <i class="fas fa-bars text-primary-dark text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden border-t border-gray-100 bg-white px-4 pb-4">
+            <a href="../index.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Accueil</a>
+            <a href="about.html" class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">À
+                propos</a>
+            <a href="formation-courte.html"
+                class="block py-3 text-sm font-medium text-primary border-b border-gray-100">Formations Express</a>
+            <a href="formation-longue.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Formations
+                Longues</a>
+            <a href="certification.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Nos
+                certifications</a>
+            <a href="inscription.html"
+                class="block py-3 text-sm font-medium border-b border-gray-100 hover:text-primary">Inscription</a>
+            <a href="contact.html" class="block py-3 text-sm font-medium hover:text-primary">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-banner relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-8 right-20 w-64 h-64 rounded-full bg-white opacity-5 blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-accent opacity-10 blur-3xl"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 py-16 relative z-10">
+            <div class="flex items-center gap-2 text-white/50 text-xs mb-6">
+                <a href="../index.html" class="hover:text-white transition-colors">Accueil</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white/80">Formations Express</span>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-accent/80 rounded-full px-4 py-1.5 mb-5">
+                        <i class="fas fa-bolt text-yellow-300 text-xs pulse"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider uppercase">Compétences
+                            immédiates</span>
+                    </div>
+                    <h1 class="font-display text-4xl md:text-5xl text-white leading-tight mb-4">
+                        Formations <span class="text-yellow-300">Express</span>
+                    </h1>
+                    <p class="text-white/75 text-lg max-w-xl leading-relaxed">
+                        Des modules courts, intensifs et 100% pratiques pour acquérir rapidement les compétences
+                        numériques dont vous avez besoin dès maintenant.
+                    </p>
+                </div>
+                <!-- Stats rapides -->
+                <div class="grid grid-cols-3 gap-3 shrink-0">
+                    <div class="bg-white/10 border border-white/20 rounded-xl p-4 text-center">
+                        <p class="font-display text-2xl text-white font-bold">14h</p>
+                        <p class="text-white/60 text-xs mt-1">Durée min.</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/20 rounded-xl p-4 text-center">
+                        <p class="font-display text-2xl text-white font-bold">8+</p>
+                        <p class="text-white/60 text-xs mt-1">Modules</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/20 rounded-xl p-4 text-center">
+                        <p class="font-display text-2xl text-white font-bold">100%</p>
+                        <p class="text-white/60 text-xs mt-1">Pratique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="py-14 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+                <div class="reveal">
+                    <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Qu'est-ce qu'une
+                        Formation Express ?</p>
+                    <h2 class="font-display text-3xl text-neutral-dark mb-1">Apprenez vite,<br />appliquez tout de suite
+                    </h2>
+                    <div class="s-divider left mb-6"></div>
+                    <p class="text-neutral-muted leading-relaxed mb-4 text-sm">
+                        Nos <strong class="text-neutral-dark">Formations Express</strong> sont des modules courts (14h à
+                        25h) conçus pour vous donner
+                        des compétences opérationnelles immédiatement applicables dans votre vie professionnelle.
+                        Pas de théorie superflue — on va droit à l'essentiel.
+                    </p>
+                    <p class="text-neutral-muted leading-relaxed mb-6 text-sm">
+                        Chaque formation est animée par des <strong class="text-neutral-dark">formateurs praticiens
+                            certifiés</strong>,
+                        dans nos centres de Godomey et Akpakpa à Cotonou.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="flex items-center gap-2 bg-blue-50 rounded-lg px-4 py-2.5">
+                            <i class="fas fa-clock text-primary text-sm"></i>
+                            <span class="text-primary text-sm font-medium">14h à 25h</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-red-50 rounded-lg px-4 py-2.5">
+                            <i class="fas fa-bolt text-accent text-sm"></i>
+                            <span class="text-accent text-sm font-medium">Résultats immédiats</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 rounded-lg px-4 py-2.5">
+                            <i class="fas fa-laptop text-green-600 text-sm"></i>
+                            <span class="text-green-700 text-sm font-medium">100% pratique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avantages liste -->
+                <div class="space-y-4 reveal reveal-delay-1">
+                    <div class="avantage-item">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+                            <i class="fas fa-graduation-cap text-primary text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neutral-dark text-sm mb-1">Formateurs experts & certifiés</h4>
+                            <p class="text-neutral-muted text-xs leading-relaxed">Nos formateurs sont des professionnels
+                                du terrain, pas de simples enseignants académiques.</p>
+                        </div>
+                    </div>
+                    <div class="avantage-item">
+                        <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
+                            <i class="fas fa-map-marker-alt text-accent text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neutral-dark text-sm mb-1">2 centres à Cotonou</h4>
+                            <p class="text-neutral-muted text-xs leading-relaxed">Godomey (près de la Boulangerie Saint
+                                Daniel) et Akpakpa (Carrefour La Roche).</p>
+                        </div>
+                    </div>
+                    <div class="avantage-item">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-50 flex items-center justify-center shrink-0">
+                            <i class="fas fa-certificate text-yellow-600 text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neutral-dark text-sm mb-1">Attestation de formation</h4>
+                            <p class="text-neutral-muted text-xs leading-relaxed">À l'issue de chaque formation, une
+                                attestation officielle Savoir Plus School vous est remise.</p>
+                        </div>
+                    </div>
+                    <div class="avantage-item">
+                        <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center shrink-0">
+                            <i class="fas fa-users text-green-600 text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-neutral-dark text-sm mb-1">Petits groupes (max 15)</h4>
+                            <p class="text-neutral-muted text-xs leading-relaxed">Un suivi personnalisé pour chaque
+                                apprenant. Vous n'êtes pas un numéro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOGUE DES FORMATIONS -->
+    <section class="py-20 bg-neutral-light" id="catalogue">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-10 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Notre catalogue</p>
+                <h2 class="font-display text-3xl md:text-4xl text-neutral-dark">Toutes nos formations Express</h2>
+                <div class="s-divider mx mb-4"></div>
+                <p class="text-neutral-muted text-sm max-w-lg mx-auto">
+                    Filtrez par domaine et trouvez la formation qui correspond à vos besoins.
+                </p>
+            </div>
+
+            <!-- Filtres -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10 reveal">
+                <button class="filter-tab active" onclick="filterCards('all', this)">Tout voir</button>
+                <button class="filter-tab" onclick="filterCards('bureautique', this)">
+                    <i class="fas fa-desktop mr-1.5"></i>Bureautique
+                </button>
+                <button class="filter-tab" onclick="filterCards('design', this)">
+                    <i class="fas fa-paint-brush mr-1.5"></i>Design
+                </button>
+                <button class="filter-tab" onclick="filterCards('digital', this)">
+                    <i class="fas fa-globe mr-1.5"></i>Digital & Web
+                </button>
+                <button class="filter-tab" onclick="filterCards('maintenance', this)">
+                    <i class="fas fa-tools mr-1.5"></i>Maintenance
+                </button>
+            </div>
+
+            <!-- Grille formations -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="formations-grid">
+
+                <!-- Bureautique 1 -->
+                <div class="formation-card reveal reveal-delay-1" data-category="bureautique">
+                    <div class="h-2 bg-primary"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-file-word text-primary text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-blue-50 text-primary">Bureautique</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">Microsoft Word</h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Créez des documents professionnels,
+                            rapports et courriers avec maîtrise.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-primary w-3"></i> Durée : 14 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-primary w-3"></i> Niveau : Débutant → Intermédiaire
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bureautique 2 -->
+                <div class="formation-card reveal reveal-delay-2" data-category="bureautique">
+                    <div class="h-2 bg-primary"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-file-excel text-green-600 text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-blue-50 text-primary">Bureautique</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">Microsoft Excel</h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Tableaux, formules, graphiques et
+                            analyse de données pour les pros.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-primary w-3"></i> Durée : 20 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-primary w-3"></i> Niveau : Débutant → Avancé
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bureautique 3 -->
+                <div class="formation-card reveal reveal-delay-3" data-category="bureautique">
+                    <div class="h-2 bg-primary"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-file-powerpoint text-orange-500 text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-blue-50 text-primary">Bureautique</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">PowerPoint Pro</h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Créez des présentations percutantes
+                            et des slides de haut niveau.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-primary w-3"></i> Durée : 14 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-primary w-3"></i> Niveau : Tout niveau
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-primary hover:bg-primary-dark text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Design 1 -->
+                <div class="formation-card reveal reveal-delay-1" data-category="design">
+                    <div class="h-2 bg-amber-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-paint-brush text-amber-500 text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-amber-50 text-amber-700">Design</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">Photoshop Essentiel</h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Retouche photo, montage, création de
+                            visuels — maîtrisez Photoshop.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-amber-500 w-3"></i> Durée : 25 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-amber-500 w-3"></i> Niveau : Débutant → Intermédiaire
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-amber-500 hover:bg-amber-600 text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Design 2 -->
+                <div class="formation-card reveal reveal-delay-2" data-category="design">
+                    <div class="h-2 bg-amber-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-vector-square text-amber-500 text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-amber-50 text-amber-700">Design</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">Illustrator & Vectoriel
+                        </h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Logos, icônes et illustrations
+                            vectorielles pour print et digital.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-amber-500 w-3"></i> Durée : 20 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-amber-500 w-3"></i> Niveau : Tout niveau
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-amber-500 hover:bg-amber-600 text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Digital 1 -->
+                <div class="formation-card reveal reveal-delay-1" data-category="digital">
+                    <div class="h-2 bg-emerald-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-bullhorn text-emerald-600 text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-emerald-50 text-emerald-700">Digital</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">Community Management</h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Gérez les réseaux sociaux de marques
+                            et entreprises comme un pro.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-emerald-600 w-3"></i> Durée : 25 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-emerald-600 w-3"></i> Niveau : Débutant → Pro
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Digital 2 -->
+                <div class="formation-card reveal reveal-delay-2" data-category="digital">
+                    <div class="h-2 bg-emerald-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-search text-emerald-600 text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-emerald-50 text-emerald-700">Digital</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">SEO & Référencement</h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Optimisez la visibilité de votre site
+                            sur Google et les moteurs de recherche.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-emerald-600 w-3"></i> Durée : 20 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-emerald-600 w-3"></i> Niveau : Tout niveau
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Maintenance 1 -->
+                <div class="formation-card reveal reveal-delay-1" data-category="maintenance">
+                    <div class="h-2 bg-purple-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-tools text-purple-600 text-xl"></i>
+                            </div>
+                            <span class="card-badge bg-purple-50 text-purple-700">Maintenance</span>
+                        </div>
+                        <h3 class="font-display text-lg text-neutral-dark mb-2 leading-tight">Maintenance Informatique
+                        </h3>
+                        <p class="text-neutral-muted text-xs leading-relaxed mb-4">Diagnostiquez et réparez les pannes
+                            hardware/software sur PC et laptops.</p>
+                        <div class="space-y-1.5 text-xs mb-5">
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-clock text-purple-600 w-3"></i> Durée : 25 heures
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-signal text-purple-600 w-3"></i> Niveau : Débutant → Pro
+                            </div>
+                            <div class="flex items-center gap-2 text-neutral-muted">
+                                <i class="fas fa-map-marker-alt text-accent w-3"></i> Godomey & Akpakpa
+                            </div>
+                        </div>
+                        <a href="inscription.html"
+                            class="block w-full text-center bg-purple-600 hover:bg-purple-700 text-white py-2.5 rounded-xl font-semibold text-xs transition-all">
+                            S'inscrire <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Message vide -->
+            <div id="empty-msg" class="hidden text-center py-16">
+                <i class="fas fa-search text-gray-300 text-4xl mb-4"></i>
+                <p class="text-neutral-muted">Aucune formation dans cette catégorie pour le moment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCHAINE RENTRÉE -->
+    <section class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-10 reveal">
+                <p class="text-accent text-xs font-semibold tracking-widest uppercase mb-2">Calendrier</p>
+                <h2 class="font-display text-3xl text-neutral-dark">Prochaines rentrées Express</h2>
+                <div class="s-divider mx mt-3"></div>
+            </div>
+            <div class="overflow-x-auto reveal">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-primary text-white">
+                            <th class="px-6 py-4 text-left font-semibold rounded-tl-xl">Formation</th>
+                            <th class="px-6 py-4 text-left font-semibold">Date de début</th>
+                            <th class="px-6 py-4 text-left font-semibold">Durée</th>
+                            <th class="px-6 py-4 text-left font-semibold">Site</th>
+                            <th class="px-6 py-4 text-left font-semibold rounded-tr-xl">Places</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-blue-50 transition-colors">
+                            <td class="px-6 py-4 font-medium">Microsoft Excel</td>
+                            <td class="px-6 py-4 text-neutral-muted">05 Mai 2025</td>
+                            <td class="px-6 py-4 text-neutral-muted">20h</td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-blue-50 text-primary px-2 py-1 rounded text-xs">Godomey</span></td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-green-50 text-green-700 px-2 py-1 rounded text-xs font-semibold">Disponible</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-blue-50 transition-colors">
+                            <td class="px-6 py-4 font-medium">Community Management</td>
+                            <td class="px-6 py-4 text-neutral-muted">10 Mai 2025</td>
+                            <td class="px-6 py-4 text-neutral-muted">25h</td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-blue-50 text-primary px-2 py-1 rounded text-xs">Akpakpa</span></td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-green-50 text-green-700 px-2 py-1 rounded text-xs font-semibold">Disponible</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-blue-50 transition-colors">
+                            <td class="px-6 py-4 font-medium">Photoshop Essentiel</td>
+                            <td class="px-6 py-4 text-neutral-muted">12 Mai 2025</td>
+                            <td class="px-6 py-4 text-neutral-muted">25h</td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-blue-50 text-primary px-2 py-1 rounded text-xs">Godomey</span></td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded text-xs font-semibold">Quelques
+                                    places</span></td>
+                        </tr>
+                        <tr class="hover:bg-blue-50 transition-colors">
+                            <td class="px-6 py-4 font-medium">Maintenance Info.</td>
+                            <td class="px-6 py-4 text-neutral-muted">20 Mai 2025</td>
+                            <td class="px-6 py-4 text-neutral-muted">25h</td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-blue-50 text-primary px-2 py-1 rounded text-xs">Akpakpa</span></td>
+                            <td class="px-6 py-4"><span
+                                    class="bg-red-50 text-red-700 px-2 py-1 rounded text-xs font-semibold">Complet</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-neutral-light">
+        <div class="max-w-3xl mx-auto px-4 text-center reveal">
+            <div class="bg-gradient-to-br from-primary-dark to-primary rounded-2xl p-12 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/5"></div>
+                <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-white/5"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-bolt text-yellow-300 text-2xl"></i>
+                    </div>
+                    <h2 class="font-display text-3xl text-white mb-4">Prêt à monter en compétences ?</h2>
+                    <p class="text-white/70 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
+                        Choisissez votre formation Express et inscrivez-vous dès maintenant. Les places sont limitées !
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="inscription.html"
+                            class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white px-8 py-3.5 rounded-xl font-semibold text-sm transition-all shadow-lg">
+                            <i class="fas fa-user-plus"></i> S'inscrire maintenant
+                        </a>
+                        <a href="formation-longue.html"
+                            class="inline-flex items-center gap-2 bg-white/15 border border-white/30 hover:bg-white/25 text-white px-8 py-3.5 rounded-xl font-semibold text-sm transition-all">
+                            <i class="fas fa-graduation-cap"></i> Voir les formations longues
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-16 pb-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xs">SAV+</span>
+                        </div>
+                        <span class="text-white font-bold">SAVOIR PLUS SCHOOL</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-4">Centre de formation certifié ICDL à Cotonou,
+                        Bénin.</p>
+                    <div class="space-y-2 text-sm text-white/60">
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 text-accent shrink-0"></i>(+229)
+                            20 21 37 59</p>
+                        <p class="flex items-start gap-2"><i class="fas fa-phone mt-0.5 text-accent shrink-0"></i>(+229)
+                            69 41 66 66</p>
+                        <p class="flex items-start gap-2"><i
+                                class="fas fa-envelope mt-0.5 text-accent shrink-0"></i>school@savplus.net</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Liens utiles</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="../index.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Accueil</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>À propos</a></li>
+                        <li><a href="formation-courte.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Formations Express</a></li>
+                        <li><a href="formation-longue.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Formations Longues</a></li>
+                        <li><a href="inscription.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Inscription</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Nos Certifications</h4>
+                    <ul class="space-y-2 text-sm text-white/60">
+                        <li><a href="certification.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. en Bureautique</a></li>
+                        <li><a href="certification.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. en Design</a></li>
+                        <li><a href="certification.html"
+                                class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-accent"></i>Certif. Digital & Web</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Newsletter</h4>
+                    <p class="text-white/50 text-sm mb-4">Recevez nos actualités et dates de rentrée.</p>
+                    <form class="flex gap-2" onsubmit="return false;">
+                        <input type="email" placeholder="votre@email.com"
+                            class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-white text-sm placeholder-white/40 focus:outline-none focus:border-primary-light" />
+                        <button
+                            class="bg-accent hover:bg-accent-dark text-white px-3 py-2.5 rounded-lg text-sm transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-8 gap-3">
+                <p class="text-white/40 text-xs">© Copyright 2024 — Tous Droits Réservés — SAVOIR PLUS SCHOOL</p>
+                <div class="flex items-center gap-3">
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center transition-colors"><i
+                            class="fab fa-facebook-f text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center transition-colors"><i
+                            class="fab fa-linkedin-in text-xs"></i></a>
+                    <a href="#"
+                        class="text-white/40 hover:text-white w-8 h-8 bg-white/10 rounded-full flex items-center justify-center transition-colors"><i
+                            class="fab fa-whatsapp text-xs"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/22969416666" target="_blank" class="wa-btn">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <script>
+        window.addEventListener("scroll", () => {
+            document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 30);
+        });
+
+        function toggleMenu() {
+            document.getElementById("mobile-menu").classList.toggle("open");
+        }
+
+        function filterCards(cat, btn) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('#formations-grid .formation-card');
+            let visible = 0;
+            cards.forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.style.display = '';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            document.getElementById('empty-msg').classList.toggle('hidden', visible > 0);
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(el => {
+                if (el.isIntersecting) { el.target.classList.add("visible"); observer.unobserve(el.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    </script>
+    <script src="../Assets/js/site.js" defer></script>
+</body>
+
+</html>

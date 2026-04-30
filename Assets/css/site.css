@@ -1,0 +1,162 @@
+/* Global pro theme for SAV+ School */
+:root{
+  /* Palette aligned to SAV+ logo (graphite + red) */
+  --primary:#111827;        /* graphite */
+  --primary-dark:#0b1220;   /* deeper graphite */
+  --primary-light:#374151;  /* slate */
+  --accent:#e11d48;         /* brand red (+) */
+  --accent-dark:#be123c;
+  --text:#0f172a;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --border:#e5e7eb;
+  --ring:rgba(17,24,39,.14);
+  --shadow:0 10px 30px rgba(17,24,39,.08);
+}
+
+*{ box-sizing:border-box; }
+html{
+  scroll-behavior:smooth;
+  font-size:17px;
+}
+@media (min-width: 1024px){
+  html{ font-size:18px; }
+}
+body{
+  font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  text-rendering:optimizeLegibility;
+  line-height:1.55;
+}
+
+/* Shared layout */
+.topbar{ background:var(--primary-dark); }
+
+#navbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--surface);
+  box-shadow:0 2px 12px rgba(15,23,42,.10);
+  transition:box-shadow .25s ease;
+}
+#navbar.scrolled{ box-shadow:0 10px 30px rgba(15,23,42,.18); }
+
+.nav-link{
+  position:relative;
+  font-weight:600;
+  color:#2c2c2c;
+  padding:6px 0;
+  font-size:15px;
+  transition:color .18s ease;
+}
+.nav-link::after{
+  content:"";
+  position:absolute;
+  bottom:-2px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  transition:width .22s ease;
+}
+.nav-link:hover,
+.nav-link.active{ color:var(--primary); }
+.nav-link:hover::after,
+.nav-link.active::after{ width:100%; }
+
+.dropdown:hover .dropdown-menu{ display:block; }
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  background:var(--surface);
+  min-width:230px;
+  border-top:3px solid var(--accent);
+  box-shadow:0 18px 44px rgba(0,0,0,.12);
+  border-radius:0 0 12px 12px;
+  z-index:200;
+  overflow:hidden;
+}
+.dropdown-menu a{
+  display:block;
+  padding:11px 18px;
+  color:#1f2937;
+  font-size:15px;
+}
+.dropdown-menu a:hover{
+  background:#f1f5f9;
+  color:var(--primary);
+}
+
+/* Shared form controls */
+.f-input,
+.form-input{
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  font-size:15px;
+  font-family:inherit;
+  transition:border-color .2s, box-shadow .2s, background-color .2s;
+  outline:none;
+  background:var(--surface);
+  color:var(--text);
+}
+.f-input:focus,
+.form-input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--ring);
+}
+.f-input::placeholder,
+.form-input::placeholder{ color:#9ca3af; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 3px var(--ring);
+  border-radius:12px;
+}
+
+/* Shared reveal animation */
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .65s ease, transform .65s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* Shared WhatsApp button */
+.wa-btn{
+  position:fixed;
+  bottom:28px;
+  right:24px;
+  z-index:999;
+  background:#25D366;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 26px rgba(37,211,102,.35);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.wa-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 16px 36px rgba(37,211,102,.38);
+}
+
+/* Mobile menu helper */
+#mobile-menu{ display:none; }
+#mobile-menu.open{ display:block; }
+
